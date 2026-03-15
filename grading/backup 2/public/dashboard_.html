@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DepEd Class Record System - Data Partitioned</title>
+    <style>
+        :root {
+            --deped-blue: #004a99;
+            --deped-yellow: #ffcc00;
+            --ww-bg: #fce4d6;
+            --pt-bg: #e2f0d9;
+            --qa-bg: #fff2cc;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; display: flex; background: #f0f2f5; }
+        
+        /* Sidebar Navigation */
+        .sidebar { width: 250px; background: var(--deped-blue); color: white; height: 100vh; position: fixed; padding: 20px; box-sizing: border-box; }
+        .nav-btn { width: 100%; padding: 12px; margin: 5px 0; border: none; background: transparent; color: white; text-align: left; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        .nav-btn:hover { background: rgba(255,255,255,0.1); }
+        .nav-btn.active { background: var(--deped-yellow); color: #000; }
+
+        .main-content { margin-left: 250px; padding: 30px; width: calc(100% - 250px); }
+        .view-container { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+
+        /* Table Styling */
+        table { border-collapse: collapse; width: 100%; font-size: 11px; margin-top: 10px; }
+        th, td { border: 1px solid #000; padding: 4px; text-align: center; }
+        .ww-section { background-color: var(--ww-bg); }
+        .pt-section { background-color: var(--pt-bg); }
+        .qa-section { background-color: var(--qa-bg); }
+        .gender-row { background-color: #eee; text-align: left; font-weight: bold; padding-left: 10px; font-style: italic; }
+        
+        input[type="number"], .score-input { width: 35px; border: none; text-align: center; background: transparent; }
+        .date-input { width: 85px; font-size: 9px; border: 1px solid #ccc; }
+        .btn-add-col { background: #28a745; color: white; border: none; padding: 2px 5px; border-radius: 3px; cursor: pointer; font-size: 10px; }
+
+        /* Management Cards */
+        .mgmt-card { border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; border-radius: 5px; background: #fafafa; }
+        .data-badge { display: inline-block; padding: 3px 8px; background: #004a99; color: white; border-radius: 12px; font-size: 10px; margin-bottom: 10px; }
+
+        @media print { .sidebar, .no-print, .btn-add-col { display: none !important; } .main-content { margin-left: 0; width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar no-print">
+        <h2>DepEd E-Record</h2>
+        <div class="data-badge">Storage: Local Data Folder</div>
+        <button id="btn-home" class="nav-btn active" onclick="switchView('home')">📊 Class Record</button>
+        <button id="btn-students" class="nav-btn" onclick="switchView('students')">👥 Students Folder</button>
+        <button id="btn-subjects" class="nav-btn" onclick="switchView('subjects')">📚 Subjects Folder</button>
+        <div style="margin-top: 50px;">
+            <button class="nav-btn" style="background: #28a745;" onclick="exportAllJSON()">📥 Export Data Folders</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="homeView" class="view-container">
+            <div class="no-print" style="margin-bottom: 20px; display: flex; gap: 15px;">
+                <select id="subSelect" onchange="renderClassRecord()"></select>
+                <select id="quarterSelect" onchange="renderClassRecord()">
+                    <option value="q1">1st Quarter</option>
+                    <option value="q2">2nd Quarter</option>
+                    <option value="q3">3rd Quarter</option>
+                    <option value="q4">4th Quarter</option>
+                </select>
+                <button onclick="window.print()">Print Class Record</button>
+            </div>
+            <div id="record-container"></div>
+        </div>
+
+        <div id="studentsView" class="view-container hidden">
+            <h3>📁 /data/students.json</h3>
+            <div class="mgmt-card">
+                <input type="text" id="stuName" placeholder="Student Full Name">
+                <select id="stuGender"><option value="Male">Male</option><option value="Female">Female</option></select>
+                <button onclick="addStudent()">Add to Students.json</button>
+            </div>
+            <table id="stuTable">
+                <thead><tr><th>ID</th><th>Name</th><th>Gender</th><th>Action</th></tr></thead>
+                <tbody id="stuBody"></tbody>
+            </table>
+        </div>
+
+        <div id="subjectsView" class="view-container hidden">
+            <h3>📁 /data/subjects.json</h3>
+            <div class="mgmt-card">
+                <input type="text" id="subName" placeholder="Subject Title">
+                <button onclick="addSubject()">Save Subject to Subjects.json</button>
+            </div>
+            <table id="subTable">
+                <thead><tr><th>Subject Title</th><th>Weights (WW-PT-QA)</th><th>Action</th></tr></thead>
+                <tbody id="subBody"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        // DATA FOLDER INITIALIZATION
+        let studentsData = JSON.parse(localStorage.getItem('data_students')) || [];
+        let subjectsData = JSON.parse(localStorage.getItem('data_subjects')) || [];
+        let gradesData = JSON.parse(localStorage.getItem('data_grades')) || {};
+
+        function saveFolders() {
+            localStorage.setItem('data_students', JSON.stringify(studentsData));
+            localStorage.setItem('data_subjects', JSON.stringify(subjectsData));
+            localStorage.setItem('data_grades', JSON.stringify(gradesData));
+        }
+
+        function switchView(view) {
+            document.querySelectorAll('.view-container').forEach(v => v.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(view + 'View').classList.remove('hidden');
+            document.getElementById('btn-' + view).classList.add('active');
+            if(view === 'home') renderClassRecord();
+            if(view === 'students') renderStudents();
+            if(view === 'subjects') renderSubjects();
+        }
+
+        // --- STUDENTS LOGIC ---
+        function addStudent() {
+            const name = document.getElementById('stuName').value;
+            const gender = document.getElementById('stuGender').value;
+            if(!name) return;
+            studentsData.push({ id: 'ID-'+Date.now(), name, gender });
+            saveFolders();
+            document.getElementById('stuName').value = '';
+            renderStudents();
+        }
+
+        function renderStudents() {
+            const body = document.getElementById('stuBody');
+            body.innerHTML = studentsData.map((s, i) => `
+                <tr><td>${s.id}</td><td>${s.name}</td><td>${s.gender}</td>
+                <td><button onclick="studentsData.splice(${i},1); saveFolders(); renderStudents();">Delete</button></td></tr>
+            `).join('');
+        }
+
+        // --- SUBJECTS LOGIC ---
+        function addSubject() {
+            const title = document.getElementById('subName').value;
+            if(!title) return;
+            subjectsData.push({ 
+                title, 
+                weights: { ww: 0.3, pt: 0.5, qa: 0.2 },
+                columns: { ww: 5, pt: 5 } // Default columns
+            });
+            saveFolders();
+            document.getElementById('subName').value = '';
+            renderSubjects();
+            updateDropdowns();
+        }
+
+        function renderSubjects() {
+            const body = document.getElementById('subBody');
+            body.innerHTML = subjectsData.map((s, i) => `
+                <tr><td>${s.title}</td><td>30% - 50% - 20%</td>
+                <td><button onclick="subjectsData.splice(${i},1); saveFolders(); renderSubjects(); updateDropdowns();">Delete</button></td></tr>
+            `).join('');
+        }
+
+        // --- GRADES / CLASS RECORD LOGIC ---
+        function renderClassRecord() {
+            const subTitle = document.getElementById('subSelect').value;
+            const q = document.getElementById('quarterSelect').value;
+            const container = document.getElementById('record-container');
+            
+            if(!subTitle || studentsData.length === 0) {
+                container.innerHTML = "<h4>Please ensure students and subjects are added in the folders.</h4>";
+                return;
+            }
+
+            const subject = subjectsData.find(s => s.title === subTitle);
+            const wwCount = subject.columns.ww;
+            const ptCount = subject.columns.pt;
+
+            let html = `<table>
+                <thead>
+                    <tr>
+                        <th rowspan="3">LEARNER'S NAMES</th>
+                        <th colspan="${wwCount + 3}" class="ww-section">WRITTEN WORKS <button class="btn-add-col no-print" onclick="modifyCol('${subTitle}', 'ww', 1)">+</button></th>
+                        <th colspan="${ptCount + 3}" class="pt-section">PERFORMANCE TASKS <button class="btn-add-col no-print" onclick="modifyCol('${subTitle}', 'pt', 1)">+</button></th>
+                        <th colspan="3" class="qa-section">QUARTERLY ASSESSMENT</th>
+                        <th rowspan="3">Initial Grade</th>
+                    </tr>
+                    <tr>
+                        ${Array.from({length: wwCount}).map((_, i) => `<th class="ww-section">${i+1}</th>`).join('')}
+                        <th class="ww-section">Total</th><th class="ww-section">PS</th><th class="ww-section">WS</th>
+                        ${Array.from({length: ptCount}).map((_, i) => `<th class="pt-section">${i+1}</th>`).join('')}
+                        <th class="pt-section">Total</th><th class="pt-section">PS</th><th class="pt-section">WS</th>
+                        <th class="qa-section">Score</th><th class="qa-section">PS</th><th class="qa-section">WS</th>
+                    </tr>
+                </thead><tbody>`;
+
+            ['Male', 'Female'].forEach(gender => {
+                const list = studentsData.filter(s => s.gender === gender).sort((a,b) => a.name.localeCompare(b.name));
+                if(list.length > 0) {
+                    html += `<tr><td colspan="${wwCount + ptCount + 10}" class="gender-row">${gender.toUpperCase()}</td></tr>`;
+                    list.forEach(stu => {
+                        const scoreKey = `${stu.id}_${subTitle}_${q}`;
+                        const s = gradesData[scoreKey] || { ww: [], pt: [], qa: 0 };
+                        
+                        // Calculations
+                        const wwSum = (s.ww || []).reduce((a,b)=>a+(Number(b)||0), 0);
+                        const wwPS = (wwSum / (wwCount * 20) * 100).toFixed(2); // Simplified HPS as 20
+                        const wwWS = (wwPS * 0.3).toFixed(2);
+
+                        const ptSum = (s.pt || []).reduce((a,b)=>a+(Number(b)||0), 0);
+                        const ptPS = (ptSum / (ptCount * 20) * 100).toFixed(2);
+                        const ptWS = (ptPS * 0.5).toFixed(2);
+
+                        const qaPS = (Number(s.qa) / 50 * 100).toFixed(2);
+                        const qaWS = (qaPS * 0.2).toFixed(2);
+
+                        const initial = (parseFloat(wwWS) + parseFloat(ptWS) + parseFloat(qaWS)).toFixed(2);
+
+                        html += `<tr>
+                            <td style="text-align:left;">${stu.name}</td>
+                            ${Array.from({length: wwCount}).map((_, i) => `<td><input type="number" class="score-input" value="${s.ww[i]||''}" onchange="updateScore('${stu.id}','${subTitle}','${q}','ww',${i},this.value)"></td>`).join('')}
+                            <td>${wwSum}</td><td>${wwPS}</td><td>${wwWS}</td>
+                            ${Array.from({length: ptCount}).map((_, i) => `<td><input type="number" class="score-input" value="${s.pt[i]||''}" onchange="updateScore('${stu.id}','${subTitle}','${q}','pt',${i},this.value)"></td>`).join('')}
+                            <td>${ptSum}</td><td>${ptPS}</td><td>${ptWS}</td>
+                            <td><input type="number" class="score-input" value="${s.qa||''}" onchange="updateScore('${stu.id}','${subTitle}','${q}','qa',0,this.value)"></td>
+                            <td>${qaPS}</td><td>${qaWS}</td>
+                            <td style="background:var(--deped-yellow); font-weight:bold;">${initial}</td>
+                        </tr>`;
+                    });
+                }
+            });
+
+            container.innerHTML = html + "</tbody></table>";
+        }
+
+        function updateScore(stuId, sub, q, type, idx, val) {
+            const key = `${stuId}_${sub}_${q}`;
+            if(!gradesData[key]) gradesData[key] = { ww: [], pt: [], qa: 0 };
+            if(type === 'qa') gradesData[key].qa = val;
+            else gradesData[key][type][idx] = val;
+            saveFolders();
+            renderClassRecord();
+        }
+
+        function modifyCol(subTitle, type, delta) {
+            const subject = subjectsData.find(s => s.title === subTitle);
+            subject.columns[type] += delta;
+            saveFolders();
+            renderClassRecord();
+        }
+
+        function updateDropdowns() {
+            const sel = document.getElementById('subSelect');
+            sel.innerHTML = subjectsData.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
+        }
+
+        function exportAllJSON() {
+            const zip = {
+                students: studentsData,
+                subjects: subjectsData,
+                grades: gradesData
+            };
+            const blob = new Blob([JSON.stringify(zip, null, 2)], {type: "application/json"});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "deped_data_folders.json";
+            a.click();
+        }
+
+        window.onload = () => {
+            updateDropdowns();
+            renderClassRecord();
+        };
+    </script>
+</body>
+</html>

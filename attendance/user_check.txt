@@ -1,0 +1,60 @@
+Check Users Full Name:
+Array
+(
+    [0] => Array
+        (
+            [id] => 1
+            [username] => admin
+            [full_name] => System Administrator
+            [role] => admin
+        )
+
+    [1] => Array
+        (
+            [id] => 5
+            [username] => rosaliesayri
+            [full_name] => Rosalie Sayri
+            [role] => teacher
+        )
+
+    [2] => Array
+        (
+            [id] => 6
+            [username] => janicetest
+            [full_name] => Janice Test
+            [role] => teacher
+        )
+
+    [3] => Array
+        (
+            [id] => 10
+            [username] => 12345
+            [full_name] => Carl Martin Endam
+            [role] => student
+        )
+
+    [4] => Array
+        (
+            [id] => 11
+            [username] => 13254
+            [full_name] => John Rex Sayri
+            [role] => student
+        )
+
+    [5] => Array
+        (
+            [id] => 12
+            [username] => 2026
+            [full_name] => Mohrael Nicole Sayri
+            [role] => student
+        )
+
+    [6] => Array
+        (
+            [id] => 13
+            [username] => manilyntest
+            [full_name] => Manilyn Test
+            [role] => teacher
+        )
+
+)

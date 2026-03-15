@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# 1. Remove .php extension from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# 2. Map 'login' to 'index.php'
+RewriteRule ^login$ index.php [L]

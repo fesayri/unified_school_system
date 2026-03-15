@@ -1,0 +1,1 @@
+﻿["attendance","candidates","class_subjects","enrollments","grade_classes","grade_records","grades","positions","school_year","sections","settings","students","subjects","teachers","users","votes"]

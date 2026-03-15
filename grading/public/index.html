@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gateway - DepEd Grading System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #003366; /* Deep Professional Blue */
+            --accent: #FFB800;  /* Vibrant Gold */
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #1A202C;
+            --text-muted: #64748B;
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* High-end architectural background overlay */
+            background: 
+                radial-gradient(circle at top right, rgba(255, 184, 0, 0.1), transparent),
+                radial-gradient(circle at bottom left, rgba(0, 51, 102, 0.2), transparent),
+                linear-gradient(135deg, rgba(0, 51, 102, 0.9), rgba(0, 20, 40, 0.95)),
+                url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* PREMIUM GLASS CONTAINER */
+        .glass-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            padding: 50px 40px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+        }
+
+        /* LOGO SECTION */
+        .logo-wrap {
+            width: 110px;
+            height: 110px;
+            background: white;
+            border-radius: 30px; /* Squircle design */
+            margin: 0 auto 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+        }
+
+        .logo-wrap:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .logo {
+            width: 80px;
+            object-fit: contain;
+        }
+
+        .upload-btn {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .upload-btn:hover { color: var(--primary); }
+
+        /* TYPOGRAPHY */
+        h2 {
+            color: var(--text-main);
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        /* FORMS & INPUTS */
+        .input-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 13px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.04);
+            font-size: 15px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .input-group input:focus {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.08);
+        }
+
+        /* THE "BILLION DOLLAR" BUTTON */
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px -5px rgba(0, 51, 102, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(0, 51, 102, 0.5);
+            background: #004080;
+        }
+
+        .btn-submit:active { transform: translateY(0); }
+
+        /* NAVIGATION LINKS */
+        .link-group {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .link-group a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .link-group a:hover {
+            background: rgba(0, 51, 102, 0.05);
+        }
+
+        /* ALERTS */
+        .alert-msg {
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-top: 20px;
+            display: none;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-error { background: #FFF1F2; color: #BE123C; border: 1px solid #FDA4AF; }
+        .alert-success { background: #F0FDF4; color: #15803D; border: 1px solid #86EFAC; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .form-view { display: none; }
+        .form-view.active { display: block; animation: fadeIn 0.5s ease forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; filter: blur(10px); }
+            to { opacity: 1; filter: blur(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-box">
+    <div class="logo-wrap">
+        <img id="systemLogo" class="logo" src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Department_of_Education.svg">
+    </div>
+
+    <label class="upload-btn">
+        <span>Customize Interface</span>
+        <input type="file" id="logoUpload" accept="image/*" hidden>
+    </label>
+
+    <div id="view-login" class="form-view active">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Secure portal for Senior High records</p>
+
+        <form id="fm-login" onsubmit="handleAction(event,'login')">
+            <div class="input-group">
+                <label>USER IDENTIFICATION</label>
+                <input type="text" id="l-user" required placeholder="Enter UserID">
+            </div>
+
+            <div class="input-group">
+                <label>PASSWORD</label>
+                <input type="password" id="l-pass" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="btn-submit">Sign In to Dashboard</button>
+        </form>
+
+        <div id="msg-login" class="alert-msg"></div>
+
+        <div class="link-group">
+            <a onclick="switchView('reset')">Reset credentials</a>
+        </div>
+    </div>
+
+    <div id="view-reset" class="form-view">
+        <h2>Account Recovery</h2>
+        <p class="subtitle">Enter details to update your access</p>
+
+        <form id="fm-reset" onsubmit="handleAction(event,'reset')">
+            <div class="input-group">
+                <label>REGISTERED USERID</label>
+                <input type="text" id="f-user" required placeholder="Confirm UserID">
+            </div>
+
+            <div class="input-group">
+                <label>NEW PASSWORD</label>
+                <input type="password" id="f-pass" required placeholder="Minimum 8 characters">
+            </div>
+
+            <button type="submit" class="btn-submit">Update Security Key</button>
+        </form>
+
+        <div id="msg-reset" class="alert-msg"></div>
+
+        <div class="link-group">
+            <a onclick="switchView('login')">← Return to Login</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* Logic remains identical to preserve your backend functionality */
+    function switchView(viewName){
+        document.querySelectorAll('.form-view').forEach(el=>el.classList.remove('active'));
+        document.querySelectorAll('.alert-msg').forEach(el=>el.style.display='none');
+        document.getElementById('view-'+viewName).classList.add('active');
+        document.querySelectorAll('input').forEach(input=>input.value='');
+    }
+
+    function showMessage(view,isSuccess,text){
+        const msgEl=document.getElementById('msg-'+view);
+        msgEl.className='alert-msg '+(isSuccess?'alert-success':'alert-error');
+        msgEl.innerText=text;
+        msgEl.style.display='block';
+    }
+
+    async function handleAction(e,action){
+        e.preventDefault();
+        let url = action === 'login' ? '/api/auth' : '/api/reset-password';
+        let payload = action === 'login' ? 
+            { username:document.getElementById('l-user').value, password:document.getElementById('l-pass').value } :
+            { username:document.getElementById('f-user').value, newPassword:document.getElementById('f-pass').value };
+
+        try {
+            const res = await fetch(url, {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if(data.success){
+                if(action==='login'){
+                    sessionStorage.setItem('loggedInUser',data.teacherName);
+                    sessionStorage.setItem('loggedInFullname',data.fullname||data.teacherName);
+                    sessionStorage.setItem('loggedInRole',data.role);
+                    sessionStorage.setItem('profileImage',data.profileImage||null);
+                    window.location.href='/dashboard.html';
+                } else {
+                    showMessage(action,true,data.message);
+                    setTimeout(()=>{ 
+                        switchView('login');
+                        document.getElementById('l-user').value=payload.username;
+                    }, 2000);
+                }
+            } else {
+                showMessage(action,false,data.message);
+            }
+        } catch(err) {
+            showMessage(action,false,"System offline. Check server connection.");
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const logo = document.getElementById("systemLogo");
+        const uploader = document.getElementById("logoUpload");
+        const savedLogo = localStorage.getItem("depedSystemLogo");
+        if(savedLogo) logo.src = savedLogo;
+        uploader.addEventListener("change", function() {
+            const file = this.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                logo.src = e.target.result;
+                localStorage.setItem("depedSystemLogo", e.target.result);
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+/* General Layout */
+body {
+    background-color: #f4f7f6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Sidebar for Admin */
+.sidebar {
+    min-height: 100vh;
+    background: #2c3e50;
+    color: white;
+    transition: all 0.3s;
+}
+
+.sidebar a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    transition: 0.2s;
+}
+
+.sidebar a:hover {
+    background: #34495e;
+    color: white;
+    padding-left: 25px;
+}
+
+/* Voting Ballot Cards */
+.candidate-card {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.candidate-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Highlight card when radio button is checked */
+.btn-check:checked + .candidate-card {
+    border-color: #0d6efd;
+    background-color: #eef6ff;
+    box-shadow: 0 0 15px rgba(13, 110, 253, 0.2);
+}
+
+.candidate-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Stats Cards in Dashboard */
+.stat-card {
+    border-radius: 10px;
+    border: none;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}

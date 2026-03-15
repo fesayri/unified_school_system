@@ -1,0 +1,23 @@
+Modify all scripts for login/logout of students and should meet the following requirements
+
+1. Create a UI that will do the login/logout for students, it should have the ability to insert, delete, and update the users. Possible attributes for users are Full_Name, ID#, LRN#, Grade, Section
+
+2. For login/logout, it can identify if the students are late or absent.
+
+3. The admin can provide a comment
+
+4. Can create a report of the login/logout
+
+5. Can calculate the total absent/present of the month
+
+6. Can calculate the Average daily attendance
+
+7. Can calculate the percentage of attendance for the month
+
+8. Can identify the number of students absent for 5 consecutive days
+
+If possible to use, html,php, mysql
+
+
+auto logout after 5 secs
+forgot password

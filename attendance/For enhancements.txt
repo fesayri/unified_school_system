@@ -1,0 +1,13 @@
+1. Onboarding: Develop a two-step registration process: Admin-initiated pre-registration followed by student self-signup.
+- Create a new page together with the admin.php and setup.php for the pre-registration page. - Once the user is pre-register he will proceed clicking the Sign-up button in the login page, once the signup was clicked, the student should be prompted the setup.php page then once the registration completed it will go back to login page.
+- A new option "Sign-up" in the login page
+2. Admin Tools: Implement password reset and user profile editing capabilities for Admins. A new option "Forgot password" in the login page
+
+
+
+Student Viewer: Create a master list view for all assigned student records.
+
+Log Enhancements: Add pagination (limit 10) and date-range filtering to the logs summary page.
+
+Reporting: Enable the calculation of totals with a "Download/Export" feature.
+

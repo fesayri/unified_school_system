@@ -1,0 +1,61 @@
+Install Node.js on your computer.
+
+Open your terminal and run npm install express.
+npm install express
+Run the server with node app.js.
+
+Open http://localhost:3000/dashboard.html.
+
+Use the "New Setup" button to paste your 20 students and 10 subjects. This creates your grades.json file.
+
+
+taskkill /F /IM node.exe
+
+
+To deploy or install your grading system on another PC, the prerequisites depend entirely on how you share it—whether you share the Standalone Executable (
+
+grading_system.exe
+) or the Raw Source Code.
+
+Because you have packaged your application using pkg (into 
+
+grading_system.exe
+), the process of giving it to someone else is incredibly simple.
+
+Here are the requirements for both methods:
+
+Method 1: Sharing the Executable (
+
+grading_system.exe
+) - Recommended
+If you simply copy the 
+
+grading_system.exe
+ along with any existing data you want to keep:
+
+No Node.js Required: The 
+
+grading_system.exe
+ file is a standalone application. It comes completely bundled with the Node.js runtime, so the other PC does not need to install Node.js, Express, or any code dependencies.
+Operating System: A Windows 64-bit operating system (since your build target is node18-win-x64).
+Folder Permissions: The executable should be placed in a directory where it has read and write permissions (e.g., inside the Documents folder or on the Desktop).
+Why? Because it automatically generates the data/ folder and backup files in the exact same directory where the 
+
+.exe
+ is located. Placing it in strictly restricted directories like C:\Program Files might require Administrator rights to save grades.
+Network Port 3000 Availability: The application runs a local server on port 3000. The target PC shouldn't have another heavy app running in the background strictly occupying localhost:3000.
+Method 2: Sharing the Source Code (The raw files)
+If you decide to give the other PC the full project folder (without the .exe), the other PC essentially becomes a development environment:
+
+Node.js: They must download and install Node.js on their machine.
+Setup Dependencies: They need to open the terminal in the application's folder and run:
+bash
+npm install express xlsx
+Run the App: They will have to run node app.js (or npm start / electron .) manually from a terminal every time they want to use the app.
+How to do a fresh install for another PC using the Executable:
+Copy grading_system.exe and put it on a USB flash drive or send it over the internet.
+Paste it on the new PC's Desktop.
+Simply double-click grading_system.exe.
+The system will automatically generate a fresh data/ folder and setup Super Admin logic on its first run, opening your browser to http://localhost:3000/dashboard.html.
+(Note: If you want to carry over the students and grades from your current setup, you just need to copy your data folder and paste it right next to the .exe on the new PC before opening it).
+

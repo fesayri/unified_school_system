@@ -1,0 +1,1 @@
+<?php $pdo = new PDO("mysql:host=localhost;dbname=school_mgmt_system_db", "root", ""); $pdo->exec("ALTER TABLE subjects ADD COLUMN semester ENUM('1st Semester', '2nd Semester', 'Full Year') DEFAULT 'Full Year'"); echo "Done"; ?>

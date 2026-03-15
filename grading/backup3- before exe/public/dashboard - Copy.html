@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DepEd Class Record System</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f0f2f5; }
+        .navbar { background: #004a99; padding: 15px; border-radius: 8px; display: flex; gap: 15px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .nav-btn { background: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; color: #004a99; transition: 0.3s; }
+        .nav-btn.active { background: #ffcc00; color: #000; }
+        .view-container { background: white; padding: 25px; border-radius: 8px; border: 1px solid #ddd; min-height: 400px; overflow-x: auto; }
+        .hidden { display: none; }
+        
+        .record-header { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #fff; padding: 15px; border: 1px solid #000; border-bottom: none; font-size: 11px; }
+        .header-item { border: 1px solid #ccc; padding: 4px; display: flex; align-items: center; }
+        .header-item label { font-weight: bold; margin-right: 5px; width: 110px; color: #555; }
+        .header-item input { border: none; width: 100%; font-family: inherit; font-weight: bold; color: #004a99; }
+
+        table { border-collapse: collapse; width: 100%; font-size: 10px; }
+        th, td { border: 1px solid #000; padding: 4px; text-align: center; }
+        th { background-color: #e9ecef; position: relative; }
+        .hps-row { background-color: #fff9c4; font-weight: bold; }
+        .gender-row { background-color: #f8f9fa; font-weight: bold; text-align: left; padding-left: 10px; font-style: italic; font-size: 11px; }
+        .name-col { text-align: left; padding-left: 5px; min-width: 180px; }
+        
+        .ww-section { background-color: #fce4d6; }
+        .pt-section { background-color: #e2f0d9; }
+        .qa-section { background-color: #fff2cc; }
+        
+        input[type="number"] { width: 35px; border: none; text-align: center; background: transparent; font-size: 10px; }
+        .date-input { width: 95px; font-size: 9px; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; }
+        .manual-grade-input { width: 45px; font-weight: bold; border: 1px solid #004a99 !important; background: #fff !important; color: #004a99; }
+        .weight-input { width: 50px; border: 1px solid #ccc !important; padding: 5px; border-radius: 4px; background: #fff !important; margin: 0 10px; }
+        .hps-input { color: #d32f2f; font-weight: bold; }
+        .mgmt-card { border: 1px solid #ddd; padding: 15px; border-radius: 5px; margin-bottom: 15px; background: #fafafa; }
+        .btn-danger { background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+        
+        .add-col-btn { background: #28a745; color: white; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 10px; margin-left: 5px; vertical-align: middle; }
+        .save-btn { background: #004a99; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; margin-left: 2px; }
+
+        .report-print-box { border: 2px solid #000; padding: 40px; max-width: 800px; margin: 20px auto; background: white; color: #000; }
+        .report-title { text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 20px; }
+
+        @media print { .navbar, .no-print, .add-col-btn, .save-btn { display: none !important; } .view-container { border: none; } @page { size: portrait; margin: 1cm; } }
+    </style>
+</head>
+<body>
+
+    <div class="navbar no-print">
+        <button id="btn-home" class="nav-btn active" onclick="switchView('home')">🏠 Homepage (Class Record)</button>
+        <button id="btn-manage" class="nav-btn" onclick="switchView('manage')">⚙️ Settings & Students</button>
+        <button id="btn-report" class="nav-btn" onclick="switchView('report')">📄 Report Cards</button>
+        <div style="flex-grow: 1;"></div>
+        <button class="nav-btn" onclick="downloadJSON()" style="background: #28a745; color: white;">💾 Download Data</button>
+    </div>
+
+    <div id="homeView" class="view-container">
+        <div class="no-print" style="margin-bottom: 15px; display: flex; gap: 20px; align-items: center; background: #eee; padding: 10px; border-radius: 5px;">
+            <div>Subject List: <select id="subSelect" onchange="syncSubjectHeader(); renderHomeTable();"></select></div>
+            <div>Student View: 
+                <select id="stuToggle" onchange="renderHomeTable()">
+                    <option value="all">Full Class List</option>
+                </select>
+            </div>
+            <button onclick="window.print()">Print Class Record</button>
+        </div>
+
+        <div class="record-header">
+            <div class="header-item"><label>Quarter:</label> 
+                <select id="quarterSelect" onchange="renderHomeTable()" style="border:none; width:100%; font-weight:bold; color:#004a99;">
+                    <option value="q1">FIRST QUARTER</option>
+                    <option value="q2">SECOND QUARTER</option>
+                    <option value="q3">THIRD QUARTER</option>
+                    <option value="q4">FOURTH QUARTER</option>
+                </select>
+            </div>
+            <div class="header-item"><label>Grade & Section:</label> <input type="text" id="metaSection" onchange="updateMeta()"></div>
+            <div class="header-item"><label>Teacher:</label> <input type="text" id="metaTeacher" onchange="updateMeta()"></div>
+            <div class="header-item"><label>Semester:</label> <input type="text" id="metaSemester" onchange="updateMeta()"></div>
+            <div class="header-item"><label>Track:</label> <input type="text" id="metaTrack" onchange="updateMeta()"></div>
+            <div class="header-item"><label>Subject:</label> <input type="text" id="metaSubjectName" oninput="autoFillSubjectType(this.value)" placeholder="Enter Subject"></div>
+            <div class="header-item"><label>Subject Type:</label> <input type="text" id="metaSubtype" onchange="updateMeta()" readonly style="color: #666;"></div>
+        </div>
+
+        <table id="homeTable"></table>
+    </div>
+
+    <div id="manageView" class="view-container hidden">
+        <h2>System Settings & Management</h2>
+        <div class="mgmt-card">
+            <h3>1. Grading Weight Settings (%)</h3>
+            <label>Written Works:</label> <input type="number" id="weightWW" class="weight-input" onchange="updateWeights()">
+            <label>Performance Tasks:</label> <input type="number" id="weightPT" class="weight-input" onchange="updateWeights()">
+            <label>Quarterly Assessment:</label> <input type="number" id="weightQA" class="weight-input" onchange="updateWeights()">
+        </div>
+        <div class="mgmt-card">
+            <h3>2. Add New Student</h3>
+            <input type="text" id="newStuName" placeholder="Full Name">
+            <select id="newStuGender"><option value="Male">Male</option><option value="Female">Female</option></select>
+            <button onclick="addStudent()">+ Add Student</button>
+        </div>
+        <div class="mgmt-card">
+            <h3>3. Add New Subject</h3>
+            <input type="text" id="newSubName" placeholder="Subject Title">
+            <button onclick="addSubject()">+ Add Subject</button>
+        </div>
+        <div class="mgmt-card">
+            <h3>4. Class List Management</h3>
+            <table id="stuManageTable">
+                <thead><tr><th>Name</th><th>Gender</th><th>Action</th></tr></thead>
+                <tbody id="stuManageBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="reportView" class="view-container hidden">
+        <div class="no-print">
+            <h2>Report Card Generator</h2>
+            Select Student: <select id="stuSelect" onchange="renderReportCard()"></select>
+            <button onclick="window.print()" style="margin-left:20px; padding:8px 15px;">Print Report Card</button>
+        </div>
+        <div id="reportContent"></div>
+    </div>
+
+    <script>
+        let db = {
+            meta: { section: '', teacher: '', semester: '', track: '', subtype: '', subjectName: '' },
+            settings: { weights: { ww: 0.25, pt: 0.50, qa: 0.25 } },
+            students: [],
+            subjectTypes: {}
+        };
+
+        function switchView(viewName) {
+            document.querySelectorAll('.view-container').forEach(v => v.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(viewName + 'View').classList.remove('hidden');
+            document.getElementById('btn-' + viewName).classList.add('active');
+            if (viewName === 'home') renderHomeTable();
+            if (viewName === 'manage') renderManagement();
+            if (viewName === 'report') renderReportCard();
+        }
+
+        function updateWeights() {
+            db.settings.weights.ww = document.getElementById('weightWW').value / 100;
+            db.settings.weights.pt = document.getElementById('weightPT').value / 100;
+            db.settings.weights.qa = document.getElementById('weightQA').value / 100;
+            renderHomeTable();
+        }
+
+        function updateMeta() {
+            db.meta.section = document.getElementById('metaSection').value;
+            db.meta.teacher = document.getElementById('metaTeacher').value;
+            db.meta.semester = document.getElementById('metaSemester').value;
+            db.meta.track = document.getElementById('metaTrack').value;
+            db.meta.subjectName = document.getElementById('metaSubjectName').value;
+        }
+
+        function syncSubjectHeader() {
+            const sel = document.getElementById('subSelect').value;
+            if(!sel) return;
+            document.getElementById('metaSubjectName').value = sel;
+            autoFillSubjectType(sel);
+        }
+
+        function autoFillSubjectType(val) {
+            const type = db.subjectTypes[val] || "Core Subject";
+            document.getElementById('metaSubtype').value = type;
+            db.meta.subjectName = val;
+            db.meta.subtype = type;
+        }
+
+        function refreshDropdowns() {
+            if (db.students.length > 0) {
+                const subOptions = db.students[0].subjects.map(s => `<option value="${s.title}">${s.title}</option>`).join('');
+                document.getElementById('subSelect').innerHTML = subOptions;
+                document.getElementById('stuSelect').innerHTML = db.students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+                document.getElementById('stuToggle').innerHTML = `<option value="all">Full Class List</option>` + db.students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+            }
+        }
+
+        function addColumn(type) {
+            const title = document.getElementById('subSelect').value;
+            const qKey = document.getElementById('quarterSelect').value;
+            db.students.forEach(stu => {
+                const sub = stu.subjects.find(s => s.title === title);
+                sub.quarters[qKey][type].push(null);
+                sub.quarters[qKey].hps[type].push(type === 'ww' ? 10 : 20);
+                sub.quarters[qKey].dates[type].push('');
+            });
+            renderHomeTable();
+        }
+
+        function renderHomeTable() {
+            const title = document.getElementById('subSelect').value;
+            const qKey = document.getElementById('quarterSelect').value;
+            const stuView = document.getElementById('stuToggle').value;
+            const table = document.getElementById('homeTable');
+            if (!title || !db || db.students.length === 0) return;
+
+            const w = db.settings.weights;
+            const sampleSub = db.students[0].subjects.find(s => s.title === title);
+            const qData = sampleSub.quarters[qKey];
+            const wwCount = qData.ww.length;
+            const ptCount = qData.pt.length;
+
+            let html = `<thead>
+                <tr>
+                    <th rowspan="3">LEARNERS' NAMES</th>
+                    <th colspan="${wwCount + 3}" class="ww-section">WRITTEN WORK (${w.ww*100}%) <button class="add-col-btn no-print" onclick="addColumn('ww')">+ Add</button></th>
+                    <th colspan="${ptCount + 3}" class="pt-section">PERFORMANCE TASKS (${w.pt*100}%) <button class="add-col-btn no-print" onclick="addColumn('pt')">+ Add</button></th>
+                    <th colspan="3" class="qa-section">QUARTERLY ASSESSMENT (${w.qa*100}%)</th>
+                    <th rowspan="3">Initial Grade</th>
+                    <th rowspan="3">Final Grade</th>
+                </tr>
+                <tr>
+                    ${qData.dates.ww.map((d, i) => `<th class="ww-section"><input type="date" class="date-input" value="${d}" onchange="updateDate('${title}','${qKey}','ww',${i},this.value)"></th>`).join('')}
+                    <th class="ww-section">Total</th><th class="ww-section">PS</th><th class="ww-section">WS</th>
+                    ${qData.dates.pt.map((d, i) => `<th class="pt-section"><input type="date" class="date-input" value="${d}" onchange="updateDate('${title}','${qKey}','pt',${i},this.value)"></th>`).join('')}
+                    <th class="pt-section">Total</th><th class="pt-section">PS</th><th class="pt-section">WS</th>
+                    <th class="qa-section"><input type="date" class="date-input" value="${qData.dates.qa || ''}" onchange="updateDate('${title}','${qKey}','qa',0,this.value)"></th>
+                    <th class="qa-section">PS</th><th class="qa-section">WS</th>
+                </tr>
+                <tr class="hps-row">
+                    ${qData.hps.ww.map((h, i) => `<td class="ww-section"><input type="number" class="hps-input" value="${h}" onchange="updateHPS('${title}','${qKey}','ww',${i},this.value)"></td>`).join('')}
+                    <td class="ww-section">${qData.hps.ww.reduce((a,b)=>a+Number(b),0)}</td><td class="ww-section">100</td><td class="ww-section">${w.ww*100}%</td>
+                    ${qData.hps.pt.map((h, i) => `<td class="pt-section"><input type="number" class="hps-input" value="${h}" onchange="updateHPS('${title}','${qKey}','pt',${i},this.value)"></td>`).join('')}
+                    <td class="pt-section">${qData.hps.pt.reduce((a,b)=>a+Number(b),0)}</td><td class="pt-section">100</td><td class="pt-section">${w.pt*100}%</td>
+                    <td><input type="number" class="hps-input" value="${qData.hps.qa}" onchange="updateHPS('${title}','${qKey}','qa',0,this.value)"></td>
+                    <td class="qa-section">100</td><td class="qa-section">${w.qa*100}%</td>
+                </tr>
+            </thead><tbody>`;
+
+            const activeStudents = stuView === 'all' ? db.students : db.students.filter(s => s.id === stuView);
+
+            ["Male", "Female"].forEach(gender => {
+                const filtered = activeStudents.filter(s => s.gender === gender);
+                if(filtered.length > 0) {
+                    html += `<tr><td colspan="${wwCount + ptCount + 12}" class="gender-row">${gender.toUpperCase()}</td></tr>`;
+                    filtered.forEach(stu => {
+                        const sIdx = db.students.findIndex(s => s.id === stu.id);
+                        const sub = stu.subjects.find(s => s.title === title);
+                        const qs = sub.quarters[qKey];
+                        
+                        html += `<tr>
+                            <td class="name-col">${stu.name}</td>
+                            ${qs.ww.map((v, i) => `<td><input type="number" value="${v||''}" onchange="updateScore(${sIdx},'${title}','${qKey}','ww',${i},this.value)"></td>`).join('')}
+                            <td class="ww-section">${qs.ww.reduce((a, b) => a + (Number(b) || 0), 0)}</td><td class="ww-section">---</td><td class="ww-section">---</td>
+                            ${qs.pt.map((v, i) => `<td><input type="number" value="${v||''}" onchange="updateScore(${sIdx},'${title}','${qKey}','pt',${i},this.value)"></td>`).join('')}
+                            <td class="pt-section">${qs.pt.reduce((a, b) => a + (Number(b) || 0), 0)}</td><td class="pt-section">---</td><td class="pt-section">---</td>
+                            <td><input type="number" value="${qs.qa||''}" onchange="updateScore(${sIdx},'${title}','${qKey}','qa',0,this.value)"></td>
+                            <td class="qa-section">---</td><td class="qa-section">---</td>
+                            <td><input type="number" class="manual-grade-input" value="${qs.initialGrade || ''}" onchange="disseminateGrade(${sIdx}, '${title}', '${qKey}', this.value)"></td>
+                            <td>
+                                <input type="number" id="fin-${sIdx}" class="final-grade-input" value="${qs.finalGrade || ''}" onchange="updateFinalManual(${sIdx}, '${title}', '${qKey}', this.value)">
+                                <button class="save-btn no-print" onclick="alert('Logged locally.')">💾</button>
+                            </td>
+                        </tr>`;
+                    });
+                }
+            });
+            table.innerHTML = html + "</tbody>";
+        }
+
+        function disseminateGrade(sIdx, title, qKey, val) {
+            const sub = db.students[sIdx].subjects.find(s => s.title === title);
+            const numVal = val === '' ? null : Number(val);
+            sub.quarters[qKey].initialGrade = numVal;
+            sub.quarters[qKey].finalGrade = numVal;
+            const finInput = document.getElementById(`fin-${sIdx}`);
+            if (finInput) finInput.value = val;
+        }
+
+        function updateFinalManual(sIdx, title, qKey, val) {
+            const sub = db.students[sIdx].subjects.find(s => s.title === title);
+            sub.quarters[qKey].finalGrade = val === '' ? null : Number(val);
+        }
+
+        function updateHPS(title, qKey, type, i, val) {
+            db.students.forEach(stu => {
+                const sub = stu.subjects.find(s => s.title === title);
+                if(type === 'qa') sub.quarters[qKey].hps.qa = Number(val);
+                else sub.quarters[qKey].hps[type][i] = Number(val);
+            });
+            renderHomeTable();
+        }
+
+        function updateDate(title, qKey, type, i, val) {
+            db.students.forEach(stu => {
+                const sub = stu.subjects.find(s => s.title === title);
+                if(type === 'qa') {
+                    if(!sub.quarters[qKey].dates) sub.quarters[qKey].dates = {ww:[], pt:[], qa:''};
+                    sub.quarters[qKey].dates.qa = val;
+                } else sub.quarters[qKey].dates[type][i] = val;
+            });
+        }
+
+        function updateScore(sIdx, title, qKey, type, i, val) {
+            const sub = db.students[sIdx].subjects.find(s => s.title === title);
+            const num = val === '' ? null : Number(val);
+            if (type === 'qa') sub.quarters[qKey].qa = num; 
+            else sub.quarters[qKey][type][i] = num;
+            renderHomeTable();
+        }
+
+        function getQuarterTemplate() {
+            return {
+                ww: Array(5).fill(null), pt: Array(5).fill(null), qa: null, 
+                hps: {ww: Array(5).fill(10), pt: Array(5).fill(20), qa: 50}, 
+                dates: {ww: Array(5).fill(''), pt: Array(5).fill(''), qa: ''},
+                initialGrade: null, finalGrade: null
+            };
+        }
+
+        function addStudent() {
+            const name = document.getElementById('newStuName').value.trim();
+            const gender = document.getElementById('newStuGender').value;
+            if (!name) return;
+            const subTemplates = db.students.length > 0 ? JSON.parse(JSON.stringify(db.students[0].subjects)) : [{ title: 'Math', quarters: { q1: getQuarterTemplate(), q2: getQuarterTemplate(), q3: getQuarterTemplate(), q4: getQuarterTemplate() }}];
+            db.students.push({ id: `ID-${Date.now()}`, name, gender, subjects: subTemplates });
+            document.getElementById('newStuName').value = '';
+            refreshDropdowns(); renderManagement();
+        }
+
+        function addSubject() {
+            const title = document.getElementById('newSubName').value.trim();
+            if (!title) return;
+            db.students.forEach(s => s.subjects.push({ title, quarters: { 
+                q1: getQuarterTemplate(), q2: getQuarterTemplate(), q3: getQuarterTemplate(), q4: getQuarterTemplate()
+            }}));
+            document.getElementById('newSubName').value = '';
+            refreshDropdowns(); renderManagement();
+        }
+
+        function renderManagement() {
+            document.getElementById('stuManageBody').innerHTML = db.students.map((s, i) => `<tr>
+                <td>${s.name}</td><td>${s.gender}</td>
+                <td><button class="btn-danger" onclick="db.students.splice(${i}, 1); renderManagement(); refreshDropdowns();">Delete</button></td>
+            </tr>`).join('');
+        }
+
+        function renderReportCard() {
+            const id = document.getElementById('stuSelect').value;
+            const content = document.getElementById('reportContent');
+            if (!id || !db || db.students.length === 0) {
+                content.innerHTML = "<p>Please add a student and input grades first.</p>";
+                return;
+            };
+            const stu = db.students.find(s => s.id === id);
+            
+            let html = `<div class="report-print-box">
+                <div class="report-title">STUDENT PROGRESS REPORT CARD</div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; margin-bottom: 20px; font-size:14px; gap: 10px;">
+                    <div><strong>Name:</strong> ${stu.name}</div>
+                    <div><strong>Grade & Section:</strong> ${db.meta.section || '---'}</div>
+                    <div><strong>Teacher:</strong> ${db.meta.teacher || '---'}</div>
+                </div>
+                <table style="width:100%; font-size: 14px;">
+                    <tr style="background:#eee">
+                        <th style="text-align:left; padding:10px;">Learning Areas</th>
+                        <th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Final</th>
+                    </tr>`;
+            
+            stu.subjects.forEach(sub => {
+                const q = sub.quarters;
+                const r1 = q.q1.finalGrade || 0, r2 = q.q2.finalGrade || 0, 
+                      r3 = q.q3.finalGrade || 0, r4 = q.q4.finalGrade || 0;
+                const grades = [r1, r2, r3, r4].filter(v => v > 0);
+                const avg = grades.length > 0 ? Math.round(grades.reduce((a,b)=>a+b,0)/grades.length) : '';
+                
+                html += `<tr>
+                    <td style="text-align:left; padding:8px;">${sub.title}</td>
+                    <td>${r1||''}</td><td>${r2||''}</td><td>${r3||''}</td><td>${r4||''}</td>
+                    <td style="font-weight:bold">${avg}</td>
+                </tr>`;
+            });
+            html += `</table></div>`;
+            content.innerHTML = html;
+        }
+
+        function downloadJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "deped_class_record.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        }
+
+        window.onload = () => {
+            document.getElementById('weightWW').value = db.settings.weights.ww * 100;
+            document.getElementById('weightPT').value = db.settings.weights.pt * 100;
+            document.getElementById('weightQA').value = db.settings.weights.qa * 100;
+            if (db.students.length === 0) {
+                db.students.push({ id: 'init', name: 'Student 1', gender: 'Male', subjects: [{ title: 'Subject 1', quarters: { q1: getQuarterTemplate(), q2: getQuarterTemplate(), q3: getQuarterTemplate(), q4: getQuarterTemplate() }}]});
+            }
+            refreshDropdowns();
+            renderHomeTable();
+        };
+    </script>
+</body>
+</html>

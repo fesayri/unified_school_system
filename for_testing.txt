@@ -1,0 +1,25 @@
+Here is the list of sample accounts I've generated for your testing. All seeded accounts use the same default password.
+
+🔐 Default Credentials
+Password: password123 (for all seeded accounts)
+Security Answer 1: test
+Security Answer 2: test
+👨‍💼 Administrator Account
+Name	Username	Institutional ID
+System Administrator	admin	ADM-001
+👩‍🏫 Teacher Accounts
+Name	Username	Employee ID	Role
+Maria Cruz	mariacruz	TCH-001	Teacher / Class Adviser
+Fiona Gallagher	fionagallagher	TCH-002	Teacher
+👨‍🎓 Student Accounts
+Name	Username	Student ID (LRN)	Assigned Section
+Juan Dela Cruz	juandelacruz	LRN001	Grade 7 - Rizal
+Hannah Montana	hannahmontana	LRN010	Grade 8 - Mabini
+George Washington	georgewashington	LRN007	Grade 7 - Rizal
+🧪 Suggested Test Scenarios
+Admin Login: Log in as admin to access the System Directory and Academic Setup.
+Attendance Check-in: Log in as hannahmontana and go to the Attendance Portal to test the clock-in/out feature.
+Faculty View: Log in as mariacruz to see the teacher-specific dashboard.
+Registration: Use the Signup Page to "Activate" a new student using an ID like LRN002 (if you seeded more) or create a new one via the Admin Panel first.
+
+

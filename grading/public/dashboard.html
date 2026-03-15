@@ -1,0 +1,3214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DepEd Class Record System - Enhanced</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --nav-bg: #ffffff;
+            --nav-text: #0f172a;
+            --nav-active: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: rgba(148, 163, 184, 0.2);
+            --sidebar-bg: #0f172a;
+            --sidebar-text: #94a3b8;
+
+            --ww-bg: #eff6ff;
+            --pt-bg: #f0fdf4;
+            --qa-bg: #fffbeb;
+
+            --btn-primary: #2563eb;
+            --btn-primary-hover: #1d4ed8;
+            --btn-success: #10b981;
+            --btn-success-hover: #059669;
+            --btn-danger: #ef4444;
+            --btn-danger-hover: #dc2626;
+            --btn-secondary: #64748b;
+        }
+
+        body.dark-mode {
+            --bg-color: #020617;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --sidebar-bg: #020617;
+            --ww-bg: rgba(37, 99, 235, 0.1);
+            --pt-bg: rgba(16, 185, 129, 0.1);
+            --qa-bg: rgba(245, 158, 11, 0.1);
+            --nav-bg: #1e293b;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(37, 99, 235, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.05), transparent 25%);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout Structure */
+        .layout-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+
+            .nav-btn {
+                background: transparent;
+                border: none;
+                padding: 12px 18px;
+                color: var(--sidebar-text);
+                font-size: 0.95rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+                border-radius: 12px;
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                width: 100%;
+                text-align: left;
+                margin-bottom: 4px;
+            }
+
+            .nav-btn:hover {
+                color: white;
+                background: rgba(255, 255, 255, 0.05);
+            }
+
+            .nav-btn.active {
+                color: white;
+                background: var(--btn-primary);
+                box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+            }
+
+            .nav-btn i {
+                font-size: 1.1rem;
+                width: 20px;
+                text-align: center;
+            }
+
+            .sidebar-container {
+                width: 260px;
+                background: var(--sidebar-bg);
+                border-right: 1px solid var(--border-color);
+                display: flex;
+                flex-direction: column;
+                padding: 24px 20px;
+                z-index: 10;
+                transition: background 0.3s;
+            }
+
+            .sidebar-brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 30px;
+                font-weight: 800;
+                font-size: 1.25rem;
+                color: white;
+                letter-spacing: -0.02em;
+            }
+
+            .sidebar-brand i {
+                color: #2563eb;
+                font-size: 1.4rem;
+            }
+
+            .main-content {
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                background: transparent;
+            }
+        }
+
+        .topbar {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            height: 65px;
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            z-index: 5;
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title i {
+            color: var(--btn-primary);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .scrollable-content {
+            flex-grow: 1;
+            padding: 25px 30px;
+            overflow-y: auto;
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        .btn-action {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            font-family: inherit;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--btn-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--btn-primary-hover);
+        }
+
+        .btn-success {
+            background: var(--btn-success);
+        }
+
+        .btn-success:hover {
+            background: var(--btn-success-hover);
+        }
+
+        .btn-danger {
+            background: var(--btn-danger);
+        }
+
+        .btn-danger:hover {
+            background: var(--btn-danger-hover);
+        }
+
+        .btn-secondary {
+            background: var(--btn-secondary);
+        }
+
+        /* Legacy Button overrides to match new logic */
+        button {
+            cursor: pointer;
+        }
+
+        .btn-add {
+            background: var(--btn-success);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .col-add-btn {
+            background: var(--btn-primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 11px;
+            margin-left: 5px;
+        }
+
+        /* Views */
+        .view-container {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Cards & Panels */
+        .mgmt-card,
+        .record-header {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .mgmt-card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Grids & Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px 16px;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--btn-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .record-header {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .header-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .header-item label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-item input,
+        .header-item select,
+        .form-control,
+        input[type="text"],
+        input[type="password"],
+        input[type="file"],
+        select {
+            padding: 12px 16px;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .header-item input:focus,
+        .header-item select:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--btn-primary);
+            background-color: var(--card-bg);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        body.dark-mode input[type="text"],
+        body.dark-mode input[type="password"],
+        body.dark-mode select {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tables & Gradients */
+        .table-wrapper {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            padding: 14px 10px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th:last-child,
+        td:last-child {
+            border-right: none;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        th {
+            background-color: rgba(248, 250, 252, 0.5);
+            color: var(--text-dim);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .ww-section {
+            background-color: var(--ww-bg);
+            color: #1e40af;
+        }
+
+        .pt-section {
+            background-color: var(--pt-bg);
+            color: #166534;
+        }
+
+        .qa-section {
+            background-color: var(--qa-bg);
+            color: #854d0e;
+        }
+
+        .hps-row {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .hps-row input {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .gender-row {
+            background-color: #f8fafc;
+            text-align: left;
+            padding: 12px 20px;
+            font-weight: 600;
+            color: var(--btn-primary);
+        }
+
+        .name-col {
+            text-align: left;
+            padding-left: 20px;
+            min-width: 250px;
+            font-weight: 500;
+            position: sticky;
+            left: 0;
+            background: var(--card-bg);
+            z-index: 1;
+        }
+
+        th.name-col {
+            z-index: 2;
+        }
+
+        input[type="number"] {
+            border: 1px solid transparent;
+            text-align: center;
+            background: transparent;
+            font-family: inherit;
+            width: 45px;
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        input[type="date"] {
+            border: 1px solid transparent;
+            text-align: center;
+            background: transparent;
+            font-family: inherit;
+            width: 85px;
+            font-size: 10px;
+            padding: 2px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        /* Enlarge the clickable area of the hidden calendar icon to span the input */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: auto;
+            height: auto;
+            color: transparent;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="number"]:focus,
+        input[type="date"]:focus {
+            background: white;
+            border-color: var(--btn-primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+
+        .calculated-cell {
+            font-weight: 600;
+            color: var(--text-main);
+            background: #f8fafc;
+        }
+
+        .final-grade-cell {
+            font-weight: 700;
+            font-size: 14px;
+            background: var(--nav-bg);
+            color: white;
+        }
+
+        /* Filter layout fixes */
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            flex-wrap: wrap;
+        }
+
+        .filter-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Profile Nav Pic */
+        #navProfilePic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        #navProfilePic:hover {
+            transform: scale(1.05);
+        }
+
+        /* Report Card styling base untouched out of safety, keeping legacy classes wrapped */
+        .report-card-print {
+            padding: 40px;
+            border: 2px solid #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .rc-header {
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .rc-school-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 15px;
+        }
+
+        .rc-department {
+            font-style: italic;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .rc-top-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .rc-info-line {
+            display: flex;
+            align-items: flex-end;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .rc-info-label {
+            white-space: nowrap;
+            margin-right: 5px;
+            font-weight: bold;
+        }
+
+        .rc-info-value {
+            flex-grow: 1;
+            border-bottom: 1px solid #000;
+            text-align: center;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .rc-table,
+        .rc-attendance {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+
+        .rc-table th,
+        .rc-table td,
+        .rc-attendance th,
+        .rc-attendance td {
+            border: 1px solid #000;
+            padding: 5px;
+            text-align: center;
+        }
+
+        .rc-table th,
+        .rc-attendance th {
+            font-weight: bold;
+        }
+
+        .rc-signature-section {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .rc-sig-line {
+            width: 250px;
+            border-bottom: 1px solid #000;
+            margin: 0 auto 5px auto;
+        }
+
+        .rc-sig-title {
+            margin-bottom: 30px;
+        }
+
+        /* Print Settings */
+        @media print {
+            @page {
+                size: legal landscape;
+                margin: 5mm;
+            }
+
+            body {
+                background: white;
+                height: 100vh;
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                overflow: hidden !important;
+            }
+
+            .layout-container {
+                display: block;
+            }
+
+            .sidebar,
+            .topbar,
+            .no-print,
+            .btn-action,
+            .filter-group {
+                display: none !important;
+            }
+
+            .main-content {
+                display: block;
+                height: auto;
+                overflow: hidden !important;
+                background: white;
+            }
+
+            .scrollable-content {
+                padding: 0;
+                overflow: hidden !important;
+            }
+
+            .record-header {
+                box-shadow: none;
+                border: 1px solid #000;
+                padding: 5px;
+                margin-bottom: 5px;
+                border-radius: 0;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .header-item {
+                flex: 1 1 auto;
+            }
+
+            .header-item label {
+                font-size: 8px;
+            }
+
+            .table-wrapper {
+                box-shadow: none;
+                border: none;
+                overflow: visible !important;
+            }
+
+            table {
+                font-size: 8px !important;
+                border: 2px solid #000;
+                width: 100% !important;
+                table-layout: fixed !important;
+            }
+
+            th,
+            td {
+                padding: 2px !important;
+                border: 1px solid #000;
+                word-wrap: break-word;
+            }
+
+            .name-col {
+                width: 120px !important;
+                position: static !important;
+            }
+
+            input[type="number"],
+            input[type="date"],
+            input[type="text"],
+            select {
+                font-size: 8px !important;
+                padding: 0 !important;
+                border: none !important;
+                background: transparent;
+                width: 100%;
+            }
+
+            #homeView {
+                max-width: 100vw;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-container {
+                transform: translateX(-100%);
+                position: fixed;
+                height: 100vh;
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar-container.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                width: 100%;
+            }
+
+            .mobile-toggle-btn {
+                display: flex !important;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .scrollable-content {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                flex-direction: row;
+                justify-content: space-between;
+                height: auto;
+                padding: 10px 15px;
+                flex-wrap: wrap;
+            }
+
+            .topbar-actions {
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+
+            .form-grid,
+            .record-header {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title span {
+                font-size: 1rem;
+            }
+        }
+
+        .mobile-toggle-btn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--btn-primary);
+            color: white;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mobile-toggle-btn" onclick="document.querySelector('.sidebar-container').classList.toggle('active')">
+        <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+    </div>
+    <div class="layout-container">
+        <!-- MAIN LAYOUT -->
+        <div class="sidebar-container">
+            <div class="sidebar-brand">
+                <i class="bi bi-calendar-check-fill"></i>
+                <span>SCHOOL HUB</span>
+            </div>
+            <div class="sidebar-label"
+                style="font-size: 0.65rem; font-weight: 800; color: #64748b; margin: 20px 0 10px 10px; text-transform: uppercase; letter-spacing: 1px;">
+                Admin</div>
+            <a href="../index" class="nav-btn" style="text-decoration: none;">
+                <i class="bi bi-house-door-fill"></i> Home Hub
+            </a>
+            <a href="../election/" class="nav-btn" style="text-decoration: none;">
+                <i class="bi bi-box-seam-fill"></i> Election Hub
+            </a>
+
+            <div class="sidebar-label"
+                style="font-size: 0.65rem; font-weight: 800; color: #64748b; margin: 20px 0 10px 10px; text-transform: uppercase; letter-spacing: 1px;">
+                Grading System</div>
+            <button id="btn-load" class="nav-btn" onclick="switchView('load')">
+                <i class="bi bi-list-check"></i> Grading Load
+            </button>
+            <button id="btn-home" class="nav-btn active" onclick="switchView('home')">
+                <i class="bi bi-pie-chart-fill"></i> DepEd Record
+            </button>
+            <button id="btn-report" class="nav-btn" onclick="switchView('report')">
+                <i class="bi bi-file-earmark-medical-fill"></i> Report Cards
+            </button>
+
+            <button id="btn-manage" class="nav-btn" onclick="switchView('manage')">
+                <i class="bi bi-gear-fill"></i> Local Settings
+            </button>
+
+            <button class="nav-btn" onclick="logout()"
+                style="margin-top: auto; color: #ef4444 !important; background: rgba(239, 68, 68, 0.1);">
+                <i class="bi bi-box-arrow-right"></i> Sign Out
+            </button>
+        </div>
+
+        <div class="main-content">
+            <div class="topbar no-print">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <h2 class="page-title"><i class="bi bi-journal-check"></i> Grading System</h2>
+                </div>
+                <div class="topbar-actions">
+                    <span id="saveStatus" style="font-size: 0.85rem; font-weight: 700; color: var(--text-dim);"></span>
+                    <button class="btn-action btn-success" onclick="saveData(true)"><i
+                            class="bi bi-cloud-arrow-up-fill"></i> Force Save</button>
+
+                    <button id="darkModeToggle"
+                        style="background: rgba(37, 99, 235, 0.1); color: var(--nav-active); border: none; border-radius: 12px; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-moon-fill"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- SCROLLABLE PAGE WORKSPACE -->
+            <div class="scrollable-content">
+
+                <!-- GRADING LOAD VIEW -->
+                <div id="loadView" class="view-container">
+                    <div style="margin-bottom:20px;">
+                        <h3 style="margin:0;"><i class="fa-solid fa-briefcase text-primary"></i> My Grading Load</h3>
+                        <p style="font-size:0.9rem; color:var(--text-dim);">Select a subject to start grading.</p>
+                    </div>
+                    <div class="mgmt-card table-wrapper" style="padding:0; overflow:hidden;">
+                        <table style="width: 100%; border:none;">
+                            <thead>
+                                <tr>
+                                    <th>Subject Name</th>
+                                    <th>Section</th>
+                                    <th># Students</th>
+                                    <th>Role</th>
+                                    <th style="width:200px;">Grading Progress</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loadTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- QUICK GRADING VIEW -->
+                <div id="quickGradeView" class="view-container hidden">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                        <div>
+                            <button onclick="switchView('load')" class="btn-action btn-secondary"
+                                style="margin-bottom:10px;">
+                                <i class="fa-solid fa-arrow-left"></i> Back to Load
+                            </button>
+                            <h3 id="quickGradeTitle" style="margin:0;">Grading: Subject Name (Grade level - Section)
+                            </h3>
+                        </div>
+                        <button onclick="submitQuickGrades()" class="btn-action btn-success">
+                            <i class="fa-solid fa-floppy-disk"></i> Submit All Grades
+                        </button>
+                    </div>
+
+                    <div class="mgmt-card table-wrapper" style="padding:0; overflow:hidden;">
+                        <table style="width: 100%; border:none;">
+                            <thead>
+                                <tr style="background: var(--ww-bg);">
+                                    <th style="text-align:left; padding-left:20px;">Student Name</th>
+                                    <th>1st Quarter</th>
+                                    <th>2nd Quarter</th>
+                                    <th>3rd Quarter</th>
+                                    <th>4th Quarter</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quickGradeTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- HOME VIEW (Class Record) -->
+                <div id="homeView" class="view-container hidden">
+                    <div class="filter-group no-print">
+                        <label>Grade Level:</label>
+                        <select id="filterGradeSelect" onchange="handleGradeChange('home')"></select>
+                        <label style="margin-left: 10px;">Section:</label>
+                        <select id="filterSectionSelect" onchange="handleSectionChange('home')"></select>
+
+                        <label style="margin-left: 15px;">View Mode:</label>
+                        <select id="viewModeSelect" onchange="toggleViewMode()">
+                            <option value="subject">Per Subject View</option>
+                            <option value="student">Per Student View</option>
+                        </select>
+                    </div>
+
+                    <!-- SUBJECT VIEW MODE -->
+                    <div id="subjectViewMode">
+                        <div class="filter-group no-print"
+                            style="background: transparent; border: none; padding: 0; box-shadow: none;">
+                            <label>Subject:</label>
+                            <select id="subSelect" onchange="syncSubjectHeader(); renderHomeTable();"></select>
+                            <button onclick="publishToOfficial()" class="btn-action btn-success"
+                                style="margin-left: 15px;"><i class="fa-solid fa-cloud-arrow-up"></i> Publish Grades to
+                                Official Records</button>
+                            <button onclick="window.print()" class="btn-action btn-secondary"
+                                style="margin-left: auto;"><i class="fa-solid fa-print"></i> Print View</button>
+                        </div>
+
+                        <div class="record-header">
+                            <div class="header-item"><label>Semester</label>
+                                <select id="semesterSelect" onchange="handleSemesterChange()">
+                                    <option value="s1">1st Semester (Q1 & Q2)</option>
+                                    <option value="s2">2nd Semester (Q3 & Q4)</option>
+                                </select>
+                            </div>
+                            <div class="header-item"><label>Quarter</label>
+                                <select id="quarterSelect" onchange="renderHomeTable()">
+                                    <option value="q1">1st Quarter</option>
+                                    <option value="q2">2nd Quarter</option>
+                                </select>
+                            </div>
+                            <div class="header-item"><label>Grade & Section</label> <input type="text" id="metaSection"
+                                    oninput="updateMeta()"></div>
+                            <div class="header-item"><label>School Year</label> <input type="text" id="metaSY"
+                                    oninput="updateMeta()"></div>
+                            <div class="header-item"><label>Teacher</label> <input type="text" id="metaTeacher"
+                                    oninput="updateMeta()"></div>
+                            <div class="header-item"><label>Track / Strand</label> <input type="text" id="metaTrack"
+                                    oninput="updateMeta()"></div>
+                            <div class="header-item"><label>Subject Name</label> <input type="text" id="metaSubjectName"
+                                    oninput="updateMeta()" readonly></div>
+                            <div class="header-item"><label>School Principal</label> <input type="text"
+                                    id="metaPrincipal" oninput="updateMeta()"></div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table id="homeTable"></table>
+                        </div>
+                    </div>
+
+                    <!-- STUDENT VIEW MODE -->
+                    <div id="studentViewMode" class="hidden">
+                        <div class="filter-group no-print"
+                            style="margin-bottom: 15px; background: transparent; border: none; padding: 0; box-shadow: none;">
+                            <label>Student:</label>
+                            <select id="stuSelectHome" onchange="renderStudentViewTable()"></select>
+                            <label style="margin-left:10px;">Quarter:</label>
+                            <select id="studentViewQuarterSelect" onchange="renderStudentViewTable()">
+                                <option value="q1">1st Quarter</option>
+                                <option value="q2">2nd Quarter</option>
+                                <option value="q3">3rd Quarter</option>
+                                <option value="q4">4th Quarter</option>
+                            </select>
+                            <button onclick="window.print()" class="btn-action btn-secondary"
+                                style="margin-left:auto;"><i class="fa-solid fa-print"></i> Print View</button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table id="studentHomeTable"></table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MANAGE VIEW -->
+                <div id="manageView" class="view-container hidden">
+                    <div class="mgmt-card">
+                        <h3><i class="fa-solid fa-weight-scale text-primary"></i> Grading Weights (%)</h3>
+                        <div style="display: flex; gap: 20px;">
+                            <div class="header-item" style="flex-direction:row; align-items:center;">
+                                <label>Written:</label> <input type="number" id="weightWW" style="width:70px"
+                                    onchange="updateWeights()">%
+                            </div>
+                            <div class="header-item" style="flex-direction:row; align-items:center;">
+                                <label>Performance:</label> <input type="number" id="weightPT" style="width:70px"
+                                    onchange="updateWeights()">%
+                            </div>
+                            <div class="header-item" style="flex-direction:row; align-items:center;">
+                                <label>Assessment:</label> <input type="number" id="weightQA" style="width:70px"
+                                    onchange="updateWeights()">%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mgmt-card">
+                        <h3><i class="fa-solid fa-user-plus text-primary"></i> Manage Students</h3>
+                        <div
+                            style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px;">
+                            <input type="text" id="newStuName" placeholder="Format: LASTNAME, FIRSTNAME, MI"
+                                style="width: 300px;">
+                            <input type="text" id="newStuSY" placeholder="School Year (e.g. 2024-2025)"
+                                style="width: 170px;">
+                            <input type="text" id="newStuLRN" placeholder="LRN" style="width: 150px;">
+                            <select id="newStuGender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                            <input type="text" id="newStuGrade" placeholder="Grade Level (e.g. 11)"
+                                style="width: 150px;">
+                            <input type="text" id="newStuSection" placeholder="Section" style="width: 150px;">
+                            <input type="number" id="newStuAge" placeholder="Age" style="width: 70px;">
+                            <button class="btn-add" onclick="addStudent()">+ Add Custom Student</button>
+                        </div>
+
+                        <div
+                            style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 20px; border-top: 1px dashed var(--border-color);">
+                            <div style="font-size: 0.9rem; color: var(--text-muted); width: 100%; margin-bottom: 5px;">
+                                <strong>Automated Enrollment Sync:</strong> Automatically pull officially enrolled
+                                students for your specific class.
+                            </div>
+                            <input type="text" id="syncStuGrade" placeholder="Target Grade Level (e.g. 11)"
+                                style="width: 200px;">
+                            <input type="text" id="syncStuSection" placeholder="Target Section (e.g. Rizal)"
+                                style="width: 200px;">
+                            <button class="btn-action btn-primary" onclick="syncEnrolledStudents(this)"><i
+                                    class="fa-solid fa-users-viewfinder"></i> Sync Enrolled Students</button>
+                        </div>
+                    </div>
+
+                    <div class="mgmt-card">
+                        <h3><i class="fa-solid fa-school text-primary"></i> School Settings</h3>
+                        <div style="display:flex; gap: 20px; flex-wrap: wrap;">
+                            <div class="header-item">
+                                <label>School Principal / TIC:</label>
+                                <input type="text" id="schoolPrincipalMgmt"
+                                    oninput="db.meta.principal = this.value; saveData(); if(document.getElementById('metaPrincipal')) document.getElementById('metaPrincipal').value = this.value;">
+                            </div>
+                            <div class="header-item">
+                                <label>Left Logo (Header):</label>
+                                <input type="file" accept="image/*" onchange="uploadLogo('logoLeft', this)">
+                            </div>
+                            <div class="header-item">
+                                <label>Right Logo (Header):</label>
+                                <input type="file" accept="image/*" onchange="uploadLogo('logoRight', this)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mgmt-card">
+                        <h3><i class="fa-solid fa-book-medical text-primary"></i> Manage Subjects</h3>
+                        <div style="display:flex; gap: 10px; flex-wrap: wrap;">
+                            <input type="text" id="newSubName" placeholder="Subject Name">
+                            <button class="btn-add" onclick="addSubject()">+ Add Custom Subject</button>
+                            <button class="btn-action btn-primary" onclick="syncAcademicSubjects(this)" type="button"><i
+                                    class="fa-solid fa-cloud-arrow-down"></i> Sync Academic Subjects</button>
+                        </div>
+                    </div>
+
+                    <div class="mgmt-card table-wrapper" style="padding:0; overflow:hidden;">
+                        <h3 style="padding: 20px 20px 0 20px; border:none; margin:0;">Student List</h3>
+                        <table style="width: 100%; border:none;">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Gender</th>
+                                    <th>Grade Level</th>
+                                    <th>Section</th>
+                                    <th>Age</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stuManageBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="mgmt-card table-wrapper" style="padding:0; overflow:hidden;">
+                        <h3 style="padding: 20px 20px 0 20px; border:none; margin:0;">Subject List</h3>
+                        <table style="width: 100%; border:none;">
+                            <thead>
+                                <tr>
+                                    <th>Subject Name</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subManageBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- REPORT CARD VIEW -->
+                <div id="reportView" class="view-container hidden">
+                    <div class="filter-group no-print" style="gap: 10px;">
+                        <label>Grade: </label>
+                        <select id="rcGradeSelect" onchange="handleGradeChange('rc')"></select>
+                        <label style="margin-left: 10px;">Section: </label>
+                        <select id="rcSectionSelect" onchange="handleSectionChange('rc')"></select>
+
+                        <label style="margin-left: 20px;">Select Student: </label>
+                        <select id="stuSelect" onchange="renderReportCard()"></select>
+
+                        <button onclick="window.print()" class="btn-action btn-secondary" style="margin-left: auto;"><i
+                                class="fa-solid fa-print"></i> Print Report Card</button>
+                    </div>
+                    <div id="reportContent"></div>
+                </div>
+
+                <!-- ADMIN DASHBOARD VIEW -->
+                <div id="adminView" class="view-container hidden">
+                    <div class="mgmt-card">
+                        <h3>Admin: Register Teacher</h3>
+                        <div style="display:flex; flex-direction:column; gap:10px; max-width:400px;">
+                            <input type="text" id="adminRegFullName" placeholder="Full Name (e.g., John Doe)">
+                            <input type="text" id="adminRegUser" placeholder="UserID">
+                            <input type="password" id="adminRegPass" placeholder="Password">
+                            <label style="font-size: 11px; margin-top:5px; color:var(--text-muted)">Profile Image
+                                (Optional)</label>
+                            <input type="file" id="adminRegImage" accept="image/*">
+                            <button class="btn-add" onclick="adminRegisterTeacher()" style="margin-top:10px;">Register
+                                Teacher</button>
+                        </div>
+                    </div>
+                    <div class="mgmt-card table-wrapper" style="padding:0; overflow:hidden;">
+                        <h3 style="padding: 20px 20px 0 20px; border:none; margin:0;">Manage Users</h3>
+                        <table style="width: 100%; border:none;">
+                            <thead>
+                                <tr>
+                                    <th>UserID</th>
+                                    <th>Fullname</th>
+                                    <th>Has Image</th>
+                                    <th>Role</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUserList"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div> <!-- End Scrollable -->
+        </div> <!-- End Main-content -->
+    </div> <!-- End Layout -->
+
+    <script>
+        let currentClasses = [];
+        let currentClassId = null;
+        let currentTeacherLoad = [];
+        let activeCSId = null;
+
+        // --- AUTHENTICATION CHECK ---
+        const loggedInUser = sessionStorage.getItem('loggedInUser');
+        const loggedInFullname = sessionStorage.getItem('loggedInFullname') || loggedInUser;
+        const loggedInRole = sessionStorage.getItem('loggedInRole');
+        const loggedInImage = sessionStorage.getItem('profileImage');
+
+        if (!loggedInUser) {
+            window.location.href = '../index';
+        } else if (loggedInRole === 'admin') {
+            const btnAdmin = document.getElementById('btn-admin');
+            if (btnAdmin) btnAdmin.classList.remove('hidden');
+            document.getElementById('btn-home').style.display = 'none';
+            document.getElementById('btn-manage').style.display = 'none';
+            document.getElementById('btn-report').style.display = 'none';
+            const saveBtn = document.querySelector('.btn-success[onclick="saveData(true)"]');
+            if (saveBtn) saveBtn.style.display = 'none';
+            document.getElementById('saveStatus').style.display = 'none';
+            switchView('admin');
+        }
+
+        if (loggedInImage && loggedInImage !== 'null') {
+            const profilePic = document.getElementById('navProfilePic');
+            profilePic.src = loggedInImage;
+            profilePic.style.display = 'inline-block';
+        }
+
+        function logout() {
+            sessionStorage.removeItem('loggedInUser');
+            sessionStorage.removeItem('loggedInFullname');
+            sessionStorage.removeItem('loggedInRole');
+            sessionStorage.removeItem('profileImage');
+            window.location.href = '../logout';
+        }
+
+        let db = {
+            meta: { section: '', teacher: '', subjectName: '', sy: '', track: '', principal: '' },
+            settings: { weights: { ww: 0.30, pt: 0.50, qa: 0.20 } },
+            students: []
+        };
+
+        // Helper to escape single quotes for HTML event handlers
+        function esc(str) {
+            return str.replace(/'/g, "\\'");
+        }
+
+        // --- FETCH & SAVE TO NODE API ---
+        async function loadData() {
+            try {
+                const res = await fetch('api/classes?teacher=' + encodeURIComponent(loggedInUser));
+                currentClasses = await res.json();
+
+                if (currentClasses.length > 0) {
+                    await loadClassById(currentClasses[0].id);
+                } else {
+                    currentClassId = null;
+                    initUI();
+                }
+            } catch (err) {
+                console.error("Failed to load classes.", err);
+                initUI();
+            }
+        }
+
+        async function loadClassById(id) {
+            currentClassId = id;
+            try {
+                const res = await fetch('api/class/' + id);
+                const data = await res.json();
+                if (data && data.settings) {
+                    migrateDB(data);
+                    db = data;
+                }
+                initUI();
+            } catch (e) { }
+        }
+
+        async function saveData(force = false) {
+            if (!currentClassId) return;
+            const status = document.getElementById('saveStatus');
+            status.innerText = "Saving...";
+            status.style.color = "yellow";
+            try {
+                await fetch('api/class/' + currentClassId + '/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(db)
+                });
+                status.innerText = force ? "Saved Successfully!" : "Auto-saved";
+                status.style.color = "#28a745";
+                setTimeout(() => { status.innerText = ""; }, 2000);
+            } catch (err) {
+                console.error(err);
+                status.innerText = "Save Failed!";
+                status.style.color = "red";
+            }
+        }
+
+        function migrateDB(data) {
+            if (!data.students) return;
+
+            data.students.forEach(s => {
+                if (!s.subjects) s.subjects = [];
+                s.subjects.forEach(sub => {
+                    if (sub.scores && !sub.quarters) {
+                        sub.quarters = { q1: getTemplate(), q2: getTemplate(), q3: getTemplate(), q4: getTemplate() };
+                        delete sub.scores;
+                    }
+                    // Initialization for entirely empty QA arrays & Legacy HPS defaults
+                    if (sub.quarters) {
+                        ["q1", "q2", "q3", "q4"].forEach(qKey => {
+                            const q = sub.quarters[qKey];
+                            if (q && q.qa && q.qa.length === 0) {
+                                q.qa = [''];
+                                if (q.hps) q.hps.qa = [''];
+                                if (q.dates) q.dates.qa = [''];
+                            }
+                            // Apply HPS defaults retroactively to legacy blank cells across ALL quarters
+                            if (q && q.hps) {
+                                if (q.hps.ww) q.hps.ww = q.hps.ww.map(v => (v === '' || v === null) ? '20' : v);
+                                if (q.hps.pt) q.hps.pt = q.hps.pt.map(v => (v === '' || v === null) ? '20' : v);
+                                if (q.hps.qa) q.hps.qa = q.hps.qa.map(v => (v === '' || v === null) ? '100' : v);
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Attendance Migration & Default Logos
+            if (!data.meta) data.meta = {};
+            if (!data.meta.logoLeft) data.meta.logoLeft = 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Department_of_Education_Philippines_Logo.svg/1200px-Department_of_Education_Philippines_Logo.svg.png';
+            if (!data.meta.logoRight) data.meta.logoRight = 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/DepEd_Logo.svg/1200px-DepEd_Logo.svg.png';
+
+            data.students.forEach(s => {
+                if (!s.attendance) {
+                    s.attendance = {
+                        days: Array(10).fill(''),
+                        present: Array(10).fill(''),
+                        absent: Array(10).fill('')
+                    };
+                }
+            });
+        }
+
+        function getTemplate() {
+            return {
+                ww: ['', '', '', '', ''],
+                pt: ['', '', '', '', ''],
+                qa: [''],
+                hps: {
+                    ww: ['20', '20', '20', '20', '20'],
+                    pt: ['20', '20', '20', '20', '20'],
+                    qa: ['100']
+                },
+                dates: {
+                    ww: ['', '', '', '', ''],
+                    pt: ['', '', '', '', ''],
+                    qa: ['']
+                }
+            };
+        }
+
+        function initUI() {
+            if (db.settings && db.settings.weights) {
+                document.getElementById('weightWW').value = db.settings.weights.ww * 100;
+                document.getElementById('weightPT').value = db.settings.weights.pt * 100;
+                document.getElementById('weightQA').value = db.settings.weights.qa * 100;
+            }
+            if (db.meta) {
+                let secStr = db.meta.section || '';
+                if (db.meta.gradeLevel && !secStr.startsWith(db.meta.gradeLevel + ' - ')) {
+                    secStr = `${db.meta.gradeLevel} - ${secStr}`;
+                }
+                document.getElementById('metaSection').value = secStr;
+                document.getElementById('metaSY').value = db.meta.sy || '';
+                document.getElementById('metaTrack').value = db.meta.track || '';
+                document.getElementById('metaSubjectName').value = db.meta.subjectName || '';
+                document.getElementById('metaPrincipal').value = db.meta.principal || '';
+
+                // Force teacher field to equal logged-in fullname if available
+                db.meta.teacher = loggedInFullname || db.meta.teacher;
+                document.getElementById('metaTeacher').value = db.meta.teacher || '';
+            }
+            if (loggedInRole === 'admin') loadAdminUsers();
+            refreshDropdowns();
+            renderHomeTable();
+        }
+
+        async function loadAdminUsers() {
+            try {
+                const res = await fetch('api/users');
+                const users = await res.json();
+                document.getElementById('adminUserList').innerHTML = users.map(u => `
+                    <tr>
+                        <td style="padding: 8px;">${u.userid || ''}</td>
+                        <td style="padding: 8px;">${u.fullname || ''}</td>
+                        <td style="padding: 8px;">${u.profileImage ? '✅' : '❌'}</td>
+                        <td style="padding: 8px;">
+                            <span style="padding:3px 8px; border-radius:12px; font-size:11px; font-weight:bold; color:white; background:${u.role === 'admin' ? '#8b5cf6' : '#10b981'};">
+                                ${u.role === 'admin' ? 'Superadmin' : 'User (Teacher)'}
+                            </span>
+                        </td>
+                        <td style="padding: 8px;">
+                            ${u.role !== 'admin' ? `<button class="no-print" onclick="adminDeleteUser('${u.userid}')" style="background:#dc3545; color:white; border:none; padding:4px 8px; cursor:pointer; border-radius:3px; margin-right:5px;">Delete</button>` : ''}
+                            <button class="no-print" onclick="adminResetUserPassword('${u.userid}')" style="background:#007bff; color:white; border:none; padding:4px 8px; cursor:pointer; border-radius:3px;">Reset Password</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) { }
+        }
+
+        async function adminResetUserPassword(userid) {
+            const newPassword = prompt(`Enter new password for UserID: ${userid}`);
+            if (!newPassword) return;
+            const res = await fetch('api/reset-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userid, newPassword })
+            });
+            const data = await res.json();
+            alert(data.message);
+        }
+
+        async function adminRegisterTeacher() {
+            const fullname = document.getElementById('adminRegFullName').value.trim();
+            const userid = document.getElementById('adminRegUser').value.trim();
+            const pass = document.getElementById('adminRegPass').value;
+            const fileInput = document.getElementById('adminRegImage').files[0];
+
+            if (!fullname || !userid || !pass) {
+                alert("UserID, Fullname, and Password are required fields.");
+                return;
+            }
+
+            let profileImage = null;
+            if (fileInput) {
+                const reader = new FileReader();
+                reader.onloadend = async () => {
+                    profileImage = reader.result;
+                    await submitRegistration(userid, fullname, pass, profileImage);
+                };
+                reader.readAsDataURL(fileInput);
+            } else {
+                await submitRegistration(userid, fullname, pass, null);
+            }
+        }
+
+        async function submitRegistration(userid, fullname, password, profileImage) {
+            const res = await fetch('api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userid, fullname, password, profileImage })
+            });
+            const data = await res.json();
+            alert(data.message);
+            document.getElementById('adminRegFullName').value = '';
+            document.getElementById('adminRegUser').value = '';
+            document.getElementById('adminRegPass').value = '';
+            document.getElementById('adminRegImage').value = '';
+            loadAdminUsers();
+        }
+
+        async function adminDeleteUser(userid) {
+            if (!confirm('Delete user ' + userid + '?')) return;
+            await fetch('api/users/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userid }) });
+            loadAdminUsers();
+        }
+
+        function switchView(view) {
+            document.querySelectorAll('.view-container').forEach(v => v.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(view + 'View').classList.remove('hidden');
+            const navBtn = document.getElementById('btn-' + view);
+            if (navBtn) navBtn.classList.add('active');
+
+            if (view === 'load') loadTeacherLoad();
+            if (view === 'admin') loadAdminUsers();
+            if (view === 'manage') renderManagement();
+            if (view === 'home' && currentClasses.length > 0) refreshDropdowns();
+        }
+
+        async function loadTeacherLoad() {
+            try {
+                const res = await fetch('api/teacher-load?teacher=' + encodeURIComponent(loggedInUser));
+                const data = await res.json();
+
+                if (data.error) {
+                    currentTeacherLoad = [];
+                    document.getElementById('loadTableBody').innerHTML = `<tr><td colspan="6" style="padding:20px; color:red;">Error loading assignments: ${data.error}</td></tr>`;
+                    return;
+                }
+
+                currentTeacherLoad = data;
+
+                const tbody = document.getElementById('loadTableBody');
+
+                if (!Array.isArray(data)) {
+                    console.error("Teacher load returned non-array data:", data);
+                    currentTeacherLoad = [];
+                    tbody.innerHTML = `<tr><td colspan="6" style="padding:20px; color:red;">Error: Received invalid data format from server.</td></tr>`;
+                    return;
+                }
+
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="padding:20px;">No assigned subjects or advisory sections found for this school year.</td></tr>';
+                } else {
+                    tbody.innerHTML = data.map(item => {
+                        const q1_per = item.student_count > 0 ? Math.round((item.q1_count / item.student_count) * 100) : 0;
+                        const q2_per = item.student_count > 0 ? Math.round((item.q2_count / item.student_count) * 100) : 0;
+                        const q3_per = item.student_count > 0 ? Math.round((item.q3_count / item.student_count) * 100) : 0;
+                        const q4_per = item.student_count > 0 ? Math.round((item.q4_count / item.student_count) * 100) : 0;
+
+                        return `
+                    <tr>
+                        <td><strong>${item.subject_name}</strong></td>
+                        <td>Grade ${item.grade_level} - ${item.section_name}</td>
+                        <td>${item.student_count} Students</td>
+                        <td><span class="badge ${item.role === 'Adviser' ? 'bg-success' : 'bg-primary'}">${item.role}</span></td>
+                        <td>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5px; font-size:10px;">
+                                <div title="1st Quarter Progress">Q1: ${q1_per}% <div style="height:4px; width:100%; background:#eee; border-radius:2px;"><div style="height:100%; width:${q1_per}%; background:${q1_per === 100 ? '#10b981' : '#3b82f6'}; border-radius:2px;"></div></div></div>
+                                <div title="2nd Quarter Progress">Q2: ${q2_per}% <div style="height:4px; width:100%; background:#eee; border-radius:2px;"><div style="height:100%; width:${q2_per}%; background:${q2_per === 100 ? '#10b981' : '#3b82f6'}; border-radius:2px;"></div></div></div>
+                                <div title="3rd Quarter Progress">Q3: ${q3_per}% <div style="height:4px; width:100%; background:#eee; border-radius:2px;"><div style="height:100%; width:${q3_per}%; background:${q3_per === 100 ? '#10b981' : '#3b82f6'}; border-radius:2px;"></div></div></div>
+                                <div title="4th Quarter Progress">Q4: ${q4_per}% <div style="height:4px; width:100%; background:#eee; border-radius:2px;"><div style="height:100%; width:${q4_per}%; background:${q4_per === 100 ? '#10b981' : '#3b82f6'}; border-radius:2px;"></div></div></div>
+                            </div>
+                        </td>
+                        <td>
+                            <button onclick="openQuickGrading(${item.class_subject_id}, '${item.subject_name}', '${item.grade_level}', '${item.section_name}')" class="btn-action btn-primary" style="padding:6px 12px; font-size:0.75rem;">
+                                <i class="fa-solid fa-pen-to-square"></i> Enter Grades
+                            </button>
+                        </td>
+                    </tr>
+                `}).join('');
+                }
+            } catch (err) {
+                console.error("Failed to fetch teacher load:", err);
+                currentTeacherLoad = [];
+                document.getElementById('loadTableBody').innerHTML = `<tr><td colspan="6" style="padding:20px; color:red;">Network or server error occurred while fetching assignments.</td></tr>`;
+            }
+        }
+
+        async function openQuickGrading(csId, subName, grade, section) {
+            activeCSId = csId;
+            document.getElementById('quickGradeTitle').innerHTML = `
+                <div style="display:flex; align-items:center; gap:15px;">
+                    <span>Grading: ${subName} (Grade ${grade} - ${section})</span>
+                    <button onclick="goToDetailedRecord('${grade}', '${section}', '${subName}')" class="btn-action btn-primary" style="padding:6px 12px; font-size:0.7rem;">
+                        <i class="fa-solid fa-calculator"></i> Open Detailed Sheet (Calculator)
+                    </button>
+                </div>
+            `;
+            switchView('quickGrade');
+
+            const res = await fetch('api/grading-students?class_subject_id=' + csId);
+            const data = await res.json();
+
+            const tbody = document.getElementById('quickGradeTableBody');
+            tbody.innerHTML = data.map(stu => `
+                <tr data-sid="${stu.student_id}">
+                    <td style="text-align:left; padding-left:20px;"><strong>${stu.name}</strong></td>
+                    <td><input type="number" class="q-grade" data-quarter="1st Quarter" value="${stu.grades['1st Quarter'].final || ''}" style="width:60px; text-align:center; padding:5px; border:1px solid var(--border-color); border-radius:4px;"></td>
+                    <td><input type="number" class="q-grade" data-quarter="2nd Quarter" value="${stu.grades['2nd Quarter'].final || ''}" style="width:60px; text-align:center; padding:5px; border:1px solid var(--border-color); border-radius:4px;"></td>
+                    <td><input type="number" class="q-grade" data-quarter="3rd Quarter" value="${stu.grades['3rd Quarter'].final || ''}" style="width:60px; text-align:center; padding:5px; border:1px solid var(--border-color); border-radius:4px;"></td>
+                    <td><input type="number" class="q-grade" data-quarter="4th Quarter" value="${stu.grades['4th Quarter'].final || ''}" style="width:60px; text-align:center; padding:5px; border:1px solid var(--border-color); border-radius:4px;"></td>
+                </tr>
+            `).join('');
+        }
+
+        async function submitQuickGrades() {
+            const rows = document.querySelectorAll('#quickGradeTableBody tr');
+            const gradesData = [];
+
+            rows.forEach(row => {
+                const sid = row.getAttribute('data-sid');
+                const inputs = row.querySelectorAll('.q-grade');
+                inputs.forEach(input => {
+                    const grade = input.value;
+                    const quarter = input.getAttribute('data-quarter');
+                    if (grade !== '') {
+                        gradesData.push({
+                            student_id: sid,
+                            class_subject_id: activeCSId,
+                            quarter: quarter,
+                            grade: grade
+                        });
+                    }
+                });
+            });
+
+            if (gradesData.length === 0) return alert("No grades to save.");
+
+            const res = await fetch('api/save-grades', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(gradesData)
+            });
+
+            const result = await res.json();
+            if (result.success) {
+                alert("Grades successfully saved to central records!");
+            } else {
+                alert("Error saving grades: " + result.error);
+            }
+        }
+
+        async function goToDetailedRecord(grade, section, subject) {
+            const id = grade.replace(/\s+/g, '_') + '_' + section.replace(/\s+/g, '_');
+            await loadClassById(id);
+            switchView('home');
+
+            // Wait for dropdowns to be ready
+            setTimeout(() => {
+                document.getElementById('filterGradeSelect').value = grade;
+                document.getElementById('filterSectionSelect').value = section;
+                document.getElementById('subSelect').value = subject;
+                syncSubjectHeader();
+                renderHomeTable();
+            }, 100);
+        }
+
+        async function publishToOfficial() {
+            const title = document.getElementById('subSelect').value;
+            const qKey = document.getElementById('quarterSelect').value;
+            const filteredStudents = getFilteredStudents();
+            const w = db.settings.weights;
+
+            if (!activeCSId) {
+                // Try to find the CS ID based on current selection
+                const grade = document.getElementById('filterGradeSelect').value;
+                const section = document.getElementById('filterSectionSelect').value;
+                const match = currentTeacherLoad.find(i => i.subject_name === title && i.grade_level === grade && i.section_name === section);
+                if (match) activeCSId = match.class_subject_id;
+            }
+
+            if (!activeCSId) return alert("System could not link this record to an official Assignment ID. Please open via 'Grading Load' first.");
+
+            const gradesData = [];
+            filteredStudents.forEach(stu => {
+                const summary = getQuarterSummary(stu, title, qKey, w);
+                if (summary && summary.final !== null) {
+                    gradesData.push({
+                        student_id: stu.id,
+                        class_subject_id: activeCSId,
+                        quarter: qKey === 'q1' ? '1st Quarter' : (qKey === 'q2' ? '2nd Quarter' : (qKey === 'q3' ? '3rd Quarter' : '4th Quarter')),
+                        grade: summary.final,
+                        ww: summary.ww,
+                        pt: summary.pt,
+                        qa: summary.qa
+                    });
+                }
+            });
+
+            if (gradesData.length === 0) return alert("No valid transmuted grades found for this quarter.");
+
+            if (!confirm(`Publishing ${gradesData.length} records to official database for ${title} (${qKey.toUpperCase()}). Proceed?`)) return;
+
+            const res = await fetch('api/save-grades', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(gradesData)
+            });
+
+            const result = await res.json();
+            if (result.success) {
+                alert("SUCCESS: Detailed calculations published to official records!");
+            } else {
+                alert("Error publishing: " + result.error);
+            }
+        }
+
+        async function initDashboard() {
+            if (loggedInRole === 'teacher') {
+                switchView('load');
+            }
+            await loadClasses();
+            refreshDropdowns();
+        }
+        initDashboard();
+
+        async function loadClasses() {
+            try {
+                const res = await fetch('api/classes');
+                const data = await res.json();
+                currentClasses = data;
+                if (currentClasses.length > 0) {
+                    currentClassId = currentClasses[0].id;
+                    await loadDB();
+                } else {
+                    // If no classes, ensure UI is initialized but with empty data
+                    db = { settings: { weights: { ww: 0.5, pt: 0.3, qa: 0.2 } }, students: [], meta: {} };
+                    initUI();
+                }
+            } catch (e) {
+                console.error("Failed to load classes:", e);
+                // Initialize with default empty data if API fails
+                db = { settings: { weights: { ww: 0.5, pt: 0.3, qa: 0.2 } }, students: [], meta: {} };
+                initUI();
+            }
+        }
+
+        function toggleViewMode() {
+            const mode = document.getElementById('viewModeSelect').value;
+            if (mode === 'subject') {
+                document.getElementById('subjectViewMode').classList.remove('hidden');
+                document.getElementById('studentViewMode').classList.add('hidden');
+                renderHomeTable();
+            } else {
+                document.getElementById('subjectViewMode').classList.add('hidden');
+                document.getElementById('studentViewMode').classList.remove('hidden');
+                renderStudentViewTable();
+            }
+        }
+
+        function updateMeta() {
+            if (!db.meta) db.meta = {};
+            db.meta.section = document.getElementById('metaSection').value;
+            db.meta.sy = document.getElementById('metaSY').value;
+            db.meta.teacher = document.getElementById('metaTeacher').value;
+            db.meta.track = document.getElementById('metaTrack').value;
+            db.meta.subjectName = document.getElementById('metaSubjectName').value;
+            db.meta.principal = document.getElementById('metaPrincipal').value;
+            saveData();
+        }
+
+        function updateWeights() {
+            db.settings.weights.ww = document.getElementById('weightWW').value / 100;
+            db.settings.weights.pt = document.getElementById('weightPT').value / 100;
+            db.settings.weights.qa = document.getElementById('weightQA').value / 100;
+            saveData();
+            renderHomeTable();
+        }
+
+        function handleSemesterChange() {
+            const sem = document.getElementById('semesterSelect').value;
+            const qSel = document.getElementById('quarterSelect');
+            if (sem === 's1') {
+                qSel.innerHTML = '<option value="q1">1st Quarter</option><option value="q2">2nd Quarter</option>';
+            } else {
+                qSel.innerHTML = '<option value="q3">3rd Quarter</option><option value="q4">4th Quarter</option>';
+            }
+            renderHomeTable();
+        }
+
+        // --- COLUMN MANAGEMENT (WW, PT, QA up to 5) ---
+        function addColumn(type) {
+            const title = document.getElementById('subSelect').value;
+            const qKey = document.getElementById('quarterSelect').value;
+            if (!title) return;
+
+            db.students.forEach(stu => {
+                const sub = stu.subjects.find(s => s.title === title);
+                if (sub && sub.quarters && sub.quarters[qKey]) {
+                    const q = sub.quarters[qKey];
+                    // Ensure arrays exist
+                    if (!q[type]) q[type] = [];
+                    if (!q.hps) q.hps = { ww: [], pt: [], qa: [] };
+                    if (!q.dates) q.dates = { ww: [], pt: [], qa: [] };
+
+                    if (type === 'qa' && q[type].length >= 3) return;
+
+                    q[type].push('');
+
+                    if (type === 'ww' || type === 'pt') {
+                        q.hps[type].push('20');
+                    } else if (type === 'qa') {
+                        q.hps[type].push('100');
+                    } else {
+                        q.hps[type].push('');
+                    }
+
+                    q.dates[type].push('');
+                }
+            });
+            saveData();
+            renderHomeTable();
+        }
+
+        function removeColumn(type, i) {
+            const title = document.getElementById('subSelect').value;
+            const qKey = document.getElementById('quarterSelect').value;
+            console.log("dropRequested", type, i, title, qKey);
+            if (!title || !qKey) return;
+
+            if (confirm(`Are you sure you want to delete column ${i + 1} for ${type.toUpperCase()}? This will erase all student grades for this column.`)) {
+                db.students.forEach(stu => {
+                    const sub = stu.subjects.find(s => s.title === title);
+                    if (sub && sub.quarters && sub.quarters[qKey]) {
+                        const q = sub.quarters[qKey];
+                        if (q[type]) q[type].splice(i, 1);
+                        if (q.hps && q.hps[type]) q.hps[type].splice(i, 1);
+                        if (q.dates && q.dates[type]) q.dates[type].splice(i, 1);
+                    }
+                });
+                saveData();
+                renderHomeTable();
+            }
+        }
+
+        // --- TABLE RENDERING ---
+        function calculatePS(total, hpsTotal) {
+            if (!hpsTotal || hpsTotal === 0) return 0;
+            return ((total / hpsTotal) * 100).toFixed(2);
+        }
+
+        function calculateWS(ps, weight) {
+            return (ps * weight).toFixed(2);
+        }
+
+        function transmuteGrade(initial) {
+            // Simplified DepEd Transmutation Table (Approximation)
+            const num = Number(initial);
+            if (num >= 100) return 100;
+            if (num >= 98.4) return 99;
+            if (num >= 96.8) return 98;
+            if (num >= 95.2) return 97;
+            if (num >= 93.6) return 96;
+            if (num >= 92.0) return 95;
+            if (num >= 90.4) return 94;
+            if (num >= 88.8) return 93;
+            if (num >= 87.2) return 92;
+            if (num >= 85.6) return 91;
+            if (num >= 84.0) return 90;
+            if (num >= 82.4) return 89;
+            if (num >= 80.8) return 88;
+            if (num >= 79.2) return 87;
+            if (num >= 77.6) return 86;
+            if (num >= 76.0) return 85;
+            if (num >= 74.4) return 84;
+            if (num >= 60) return (75 + ((num - 60) / 14.39) * 8).toFixed(0);
+            return ''; // Default was 60, changed to blank
+        }
+
+        function getQuarterGrade(stu, title, qKey, w) {
+            const summary = getQuarterSummary(stu, title, qKey, w);
+            return summary ? summary.final : null;
+        }
+
+        function getQuarterSummary(stu, title, qKey, w) {
+            const sub = stu.subjects.find(s => s.title === title);
+            if (!sub || !sub.quarters || !sub.quarters[qKey]) return null;
+            const qs = sub.quarters[qKey];
+
+            const wwTotal = qs.ww.reduce((a, b) => a + (Number(b) || 0), 0);
+            const hpsWWTotal = qs.hps.ww.reduce((a, b) => a + Number(b || 0), 0);
+            const wwWS = calculateWS(calculatePS(wwTotal, hpsWWTotal), w.ww);
+
+            const ptTotal = qs.pt.reduce((a, b) => a + (Number(b) || 0), 0);
+            const hpsPTTotal = qs.hps.pt.reduce((a, b) => a + Number(b || 0), 0);
+            const ptWS = calculateWS(calculatePS(ptTotal, hpsPTTotal), w.pt);
+
+            const qaTotal = qs.qa.reduce((a, b) => a + (Number(b) || 0), 0);
+            const hpsQATotal = qs.hps.qa.reduce((a, b) => a + Number(b || 0), 0);
+            const qaWS = calculateWS(calculatePS(qaTotal, hpsQATotal), w.qa);
+
+            if (hpsWWTotal > 0 || hpsPTTotal > 0 || hpsQATotal > 0) {
+                const initial = (Number(wwWS) + Number(ptWS) + Number(qaWS)).toFixed(2);
+                return {
+                    initial: initial,
+                    final: transmuteGrade(initial),
+                    ww: wwWS,
+                    pt: ptWS,
+                    qa: qaWS
+                };
+            }
+            return null;
+        }
+
+        function renderHomeTable() {
+            const title = document.getElementById('subSelect').value;
+            const qKey = document.getElementById('quarterSelect').value;
+            const table = document.getElementById('homeTable');
+            const filteredStudents = getFilteredStudents();
+
+            if (!title || filteredStudents.length === 0) {
+                table.innerHTML = "<tr><td style='padding:20px'>No data. Please check filters, or add students and subjects in settings.</td></tr>";
+                return;
+            }
+
+            const w = db.settings.weights;
+            const sampleSub = filteredStudents[0].subjects.find(s => s.title === title) || db.students[0].subjects.find(s => s.title === title);
+            if (!sampleSub || !sampleSub.quarters) return;
+            const qData = sampleSub.quarters[qKey];
+
+            const wwCount = qData.ww.length;
+            const ptCount = qData.pt.length;
+            const qaCount = qData.qa.length;
+
+            const hpsWWTotal = qData.hps.ww.reduce((a, b) => a + Number(b || 0), 0);
+            const hpsPTTotal = qData.hps.pt.reduce((a, b) => a + Number(b || 0), 0);
+            const hpsQATotal = qData.hps.qa.reduce((a, b) => a + Number(b || 0), 0);
+
+            // Add Column Buttons HTML (WW/PT no limit, QA limit 3)
+            const btnWW = `<button class="no-print col-add-btn" onclick="addColumn('ww')">+ Col</button>`;
+            const btnPT = `<button class="no-print col-add-btn" onclick="addColumn('pt')">+ Col</button>`;
+            const btnQA = qaCount < 3 ? `<button class="no-print col-add-btn" onclick="addColumn('qa')">+ Col</button>` : '';
+
+            const sem = document.getElementById('semesterSelect').value;
+            const q1Key = sem === 's1' ? 'q1' : 'q3';
+            const q2Key = sem === 's1' ? 'q2' : 'q4';
+            const semLabel = sem === 's1' ? '1st Sem' : '2nd Sem';
+
+            let html = `<thead>
+                <tr>
+                    <th rowspan="2">LEARNER'S NAMES</th>
+                    <th colspan="${wwCount + 3}" class="ww-section">WRITTEN WORKS (${(w.ww * 100).toFixed(0)}%) ${btnWW}</th>
+                    <th colspan="${ptCount + 3}" class="pt-section">PERFORMANCE TASKS (${(w.pt * 100).toFixed(0)}%) ${btnPT}</th>
+                    <th colspan="${qaCount + 3}" class="qa-section">QUARTERLY ASSESSMENT (${(w.qa * 100).toFixed(0)}%) ${btnQA}</th>
+                    <th rowspan="2">Initial Grade</th>
+                    <th rowspan="2" class="no-print">Quarterly Grade</th>
+                    <th rowspan="2" class="no-print" style="background:#fff2cc; color:black;">${q1Key.toUpperCase()} Grade</th>
+                    <th rowspan="2" class="no-print" style="background:#fff2cc; color:black;">${q2Key.toUpperCase()} Grade</th>
+                    <th rowspan="2" class="no-print" style="background:#ffe699; color:black;">${semLabel} Final</th>
+                </tr>
+                <tr>
+                    ${qData.dates.ww.map((d, i) => `<th class="ww-section"><input type="date" value="${d}" onchange="updateDate('ww',${i},this.value)"><br><button class="no-print col-del-btn" style="background:#dc3545;" onclick="removeColumn('ww', ${i})">X</button></th>`).join('')}
+                    <th class="ww-section">Total</th><th class="ww-section">PS</th><th class="ww-section">WS</th>
+                    ${qData.dates.pt.map((d, i) => `<th class="pt-section"><input type="date" value="${d}" onchange="updateDate('pt',${i},this.value)"><br><button class="no-print col-del-btn" style="background:#dc3545;" onclick="removeColumn('pt', ${i})">X</button></th>`).join('')}
+                    <th class="pt-section">Total</th><th class="pt-section">PS</th><th class="pt-section">WS</th>
+                    ${qData.dates.qa.map((d, i) => `<th class="qa-section"><input type="date" value="${d}" onchange="updateDate('qa',${i},this.value)"><br><button class="no-print col-del-btn" style="background:#dc3545;" onclick="removeColumn('qa', ${i})">X</button></th>`).join('')}
+                    <th class="qa-section">Total</th><th class="qa-section">PS</th><th class="qa-section">WS</th>
+                </tr>
+                <tr class="hps-row">
+                    <td>HIGHEST POSSIBLE SCORE</td>
+                    ${qData.hps.ww.map((h, i) => `<td><input type="number" value="${h}" onchange="updateHPS('ww',${i},this.value)"></td>`).join('')}
+                    <td>${hpsWWTotal}</td><td>100</td><td>${(w.ww * 100).toFixed(0)}</td>
+                    ${qData.hps.pt.map((h, i) => `<td><input type="number" value="${h}" onchange="updateHPS('pt',${i},this.value)"></td>`).join('')}
+                    <td>${hpsPTTotal}</td><td>100</td><td>${(w.pt * 100).toFixed(0)}</td>
+                    ${qData.hps.qa.map((h, i) => `<td><input type="number" value="${h}" onchange="updateHPS('qa',${i},this.value)"></td>`).join('')}
+                    <td>${hpsQATotal}</td><td>100</td><td>${(w.qa * 100).toFixed(0)}</td>
+                    <td>-</td><td class="no-print">-</td><td class="no-print">-</td><td class="no-print">-</td><td class="no-print">-</td>
+                </tr>
+            </thead><tbody>`;
+
+            ["Male", "Female"].forEach(gender => {
+                const filtered = filteredStudents.filter(s => s.gender === gender);
+                if (filtered.length > 0) {
+                    html += `<tr><td colspan="${wwCount + ptCount + qaCount + 11}" class="gender-row">${gender.toUpperCase()}</td></tr>`;
+                    filtered.forEach(stu => {
+                        const sIdx = db.students.findIndex(s => s.id === stu.id);
+                        const sub = stu.subjects.find(s => s.title === title);
+                        const qs = sub.quarters[qKey];
+
+                        // Computations
+                        const wwTotal = qs.ww.reduce((a, b) => a + (Number(b) || 0), 0);
+                        const wwPS = calculatePS(wwTotal, hpsWWTotal);
+                        const wwWS = calculateWS(wwPS, w.ww);
+
+                        const ptTotal = qs.pt.reduce((a, b) => a + (Number(b) || 0), 0);
+                        const ptPS = calculatePS(ptTotal, hpsPTTotal);
+                        const ptWS = calculateWS(ptPS, w.pt);
+
+                        const qaTotal = qs.qa.reduce((a, b) => a + (Number(b) || 0), 0);
+                        const qaPS = calculatePS(qaTotal, hpsQATotal);
+                        const qaWS = calculateWS(qaPS, w.qa);
+
+                        const initialGrade = (Number(wwWS) + Number(ptWS) + Number(qaWS)).toFixed(2);
+                        const finalGrade = transmuteGrade(initialGrade);
+
+                        const sem = document.getElementById('semesterSelect').value;
+                        const q1Key = sem === 's1' ? 'q1' : 'q3';
+                        const q2Key = sem === 's1' ? 'q2' : 'q4';
+
+                        const grade1 = getQuarterGrade(stu, title, q1Key, w) || '-';
+                        const grade2 = getQuarterGrade(stu, title, q2Key, w) || '-';
+                        let semFinal = '-';
+                        if (grade1 !== '-' && grade2 !== '-') {
+                            semFinal = Math.round((Number(grade1) + Number(grade2)) / 2);
+                        }
+
+                        html += `<tr>
+                            <td class="name-col">${stu.name}</td>
+                            ${qs.ww.map((v, i) => `<td><input type="number" value="${v}" onchange="updateScore(${sIdx},'ww',${i},this.value)"></td>`).join('')}
+                            <td class="calculated-cell">${wwTotal}</td><td class="calculated-cell">${wwPS}</td><td class="calculated-cell">${wwWS}</td>
+                            ${qs.pt.map((v, i) => `<td><input type="number" value="${v}" onchange="updateScore(${sIdx},'pt',${i},this.value)"></td>`).join('')}
+                            <td class="calculated-cell">${ptTotal}</td><td class="calculated-cell">${ptPS}</td><td class="calculated-cell">${ptWS}</td>
+                            ${qs.qa.map((v, i) => `<td><input type="number" value="${v}" onchange="updateScore(${sIdx},'qa',${i},this.value)"></td>`).join('')}
+                            <td class="calculated-cell">${qaTotal}</td><td class="calculated-cell">${qaPS}</td><td class="calculated-cell">${qaWS}</td>
+                            <td class="calculated-cell" style="background:#f8d7da;">${initialGrade}</td>
+                            <td class="final-grade-cell no-print">${finalGrade}</td>
+                            <td class="no-print" style="font-weight:bold; background:#fff2cc; color:black;">${grade1}</td>
+                            <td class="no-print" style="font-weight:bold; background:#fff2cc; color:black;">${grade2}</td>
+                            <td class="no-print" style="font-weight:bold; background:#ffe699; color:black;">${semFinal}</td>
+                        </tr>`;
+                    });
+                }
+            });
+            table.innerHTML = html + "</tbody>";
+        }
+        //@@@
+        function renderStudentViewTable() {
+            const stuId = document.getElementById('stuSelectHome').value;
+            const qKey = document.getElementById('studentViewQuarterSelect').value;
+            const table = document.getElementById('studentHomeTable');
+
+            const stu = db.students.find(s => s.id == stuId);
+            if (!stu || !stu.subjects || stu.subjects.length === 0) {
+                table.innerHTML = "<tr><td style='padding:20px'>No data. Please add subjects in settings.</td></tr>";
+                return;
+            }
+
+            const w = db.settings.weights;
+
+            // Only Initial Grade, no Quarterly Grade
+            let html = `<thead>
+        <tr>
+            <th>SUBJECT</th>
+            <th class="ww-section">WRITTEN WORKS (${(w.ww * 100).toFixed(0)}%) WS</th>
+            <th class="pt-section">PERFORMANCE TASKS (${(w.pt * 100).toFixed(0)}%) WS</th>
+            <th class="qa-section">QUARTERLY ASS. (${(w.qa * 100).toFixed(0)}%) WS</th>
+            <th>Initial Grade</th>
+        </tr>
+    </thead><tbody>`;
+
+            stu.subjects.forEach(sub => {
+                const qs = sub.quarters[qKey];
+
+                const wwTotal = qs.ww.reduce((a, b) => a + (Number(b) || 0), 0);
+                const hpsWWTotal = qs.hps.ww.reduce((a, b) => a + Number(b || 0), 0);
+                const wwWS = calculateWS(calculatePS(wwTotal, hpsWWTotal), w.ww);
+
+                const ptTotal = qs.pt.reduce((a, b) => a + (Number(b) || 0), 0);
+                const hpsPTTotal = qs.hps.pt.reduce((a, b) => a + Number(b || 0), 0);
+                const ptWS = calculateWS(calculatePS(ptTotal, hpsPTTotal), w.pt);
+
+                const qaTotal = qs.qa.reduce((a, b) => a + (Number(b) || 0), 0);
+                const hpsQATotal = qs.hps.qa.reduce((a, b) => a + Number(b || 0), 0);
+                const qaWS = calculateWS(calculatePS(qaTotal, hpsQATotal), w.qa);
+
+                // Only sum if at least one category has HPS
+                let initialGrade = '-';
+                if (hpsWWTotal > 0 || hpsPTTotal > 0 || hpsQATotal > 0) {
+                    initialGrade = (Number(wwWS) + Number(ptWS) + Number(qaWS)).toFixed(2);
+                }
+
+                html += `<tr>
+            <td class="name-col" style="font-weight:bold;">${sub.title}</td>
+            <td class="calculated-cell">${wwWS}</td>
+            <td class="calculated-cell">${ptWS}</td>
+            <td class="calculated-cell">${qaWS}</td>
+            <td class="calculated-cell" style="background:#f8d7da;">${initialGrade}</td>
+        </tr>`;
+            });
+
+            table.innerHTML = html + "</tbody>";
+        }
+        //@@@
+        function updateScore(sIdx, type, i, val) {
+            const title = document.getElementById('subSelect').value;
+            const qKey = document.getElementById('quarterSelect').value;
+            db.students[sIdx].subjects.find(s => s.title === title).quarters[qKey][type][i] = val;
+            saveData();
+            renderHomeTable();
+        }
+
+        function updateHPS(type, i, val) {
+            const title = document.getElementById('subSelect').value;
+            const qKey = document.getElementById('quarterSelect').value;
+            db.students.forEach(stu => {
+                stu.subjects.find(s => s.title === title).quarters[qKey].hps[type][i] = val;
+            });
+            saveData();
+            renderHomeTable();
+        }
+
+        function updateDate(type, i, val) {
+            const title = document.getElementById('subSelect').value;
+            const qKey = document.getElementById('quarterSelect').value;
+            db.students.forEach(stu => {
+                stu.subjects.find(s => s.title === title).quarters[qKey].dates[type][i] = val;
+            });
+            saveData();
+        }
+
+        function getFilteredStudents() {
+            return db.students || [];
+        }
+
+        async function handleGradeChange(source) {
+            const grade = document.getElementById(source === 'home' ? 'filterGradeSelect' : 'rcGradeSelect').value;
+            const subClasses = currentClasses.filter(c => c.gradeLevel === grade);
+            const secHtml = subClasses.map(c => `<option value="${c.section}">${c.section}</option>`).join('');
+
+            if (document.getElementById('filterSectionSelect')) document.getElementById('filterSectionSelect').innerHTML = secHtml;
+            if (document.getElementById('rcSectionSelect')) document.getElementById('rcSectionSelect').innerHTML = secHtml;
+
+            if (subClasses.length > 0) {
+                await loadClassById(subClasses[0].id);
+            }
+        }
+
+        async function handleSectionChange(source) {
+            const grade = document.getElementById(source === 'home' ? 'filterGradeSelect' : 'rcGradeSelect').value;
+            const sec = document.getElementById(source === 'home' ? 'filterSectionSelect' : 'rcSectionSelect').value;
+            const target = currentClasses.find(c => c.gradeLevel === grade && c.section === sec);
+            if (target && target.id !== currentClassId) {
+                await loadClassById(target.id);
+            }
+        }
+
+        async function addStudent() {
+            const name = document.getElementById('newStuName').value.trim();
+            const sy = document.getElementById('newStuSY').value.trim();
+            const lrn = document.getElementById('newStuLRN').value;
+            const gender = document.getElementById('newStuGender').value;
+            const gradeLevel = document.getElementById('newStuGrade').value.trim();
+            const section = document.getElementById('newStuSection').value.trim();
+            const age = document.getElementById('newStuAge').value;
+            if (!name || !gradeLevel || !section) {
+                alert("Name, Grade Level, and Section are required.");
+                return;
+            }
+
+            let targetClass = currentClasses.find(c => c.gradeLevel === gradeLevel && c.section === section);
+            let classId = null;
+
+            if (!targetClass) {
+                const res = await fetch('api/classes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ teacher: loggedInUser, gradeLevel, section, sy })
+                });
+                const data = await res.json();
+                classId = data.classId;
+                targetClass = { id: classId, gradeLevel, section, teacher: loggedInUser };
+                currentClasses.push(targetClass);
+            } else {
+                classId = targetClass.id;
+            }
+
+            if (currentClassId !== classId) {
+                await loadClassById(classId);
+            }
+
+            let subjects = [];
+            if (db.students && db.students.length > 0) {
+                subjects = JSON.parse(JSON.stringify(db.students[0].subjects)).map(s => {
+                    Object.keys(s.quarters).forEach(q => {
+                        s.quarters[q].ww = s.quarters[q].ww.map(() => '');
+                        s.quarters[q].pt = s.quarters[q].pt.map(() => '');
+                        s.quarters[q].qa = s.quarters[q].qa.map(() => '');
+                    });
+                    return s;
+                });
+            } else {
+                try {
+                    const subRes = await fetch('api/subjects?gradeLevel=' + encodeURIComponent(gradeLevel));
+                    const subList = await subRes.json();
+                    if (subList && subList.length > 0) {
+                        subjects = subList.map(s => ({
+                            title: s.subject_name,
+                            semester: s.semester || 'Full Year',
+                            quarters: { q1: getTemplate(), q2: getTemplate(), q3: getTemplate(), q4: getTemplate() }
+                        }));
+                    } else {
+                        subjects = [{ title: 'General', semester: 'Full Year', quarters: { q1: getTemplate(), q2: getTemplate(), q3: getTemplate(), q4: getTemplate() } }];
+                    }
+                } catch (e) {
+                    subjects = [{ title: 'General', semester: 'Full Year', quarters: { q1: getTemplate(), q2: getTemplate(), q3: getTemplate(), q4: getTemplate() } }];
+                }
+            }
+
+            if (!db.students) db.students = [];
+            db.students.push({
+                id: Date.now().toString(),
+                name, lrn, gender, gradeLevel, section, age, subjects,
+                attendance: {
+                    days: Array(10).fill(''),
+                    present: Array(10).fill(''),
+                    absent: Array(10).fill('')
+                }
+            });
+
+            if (sy && (!db.meta.sy || db.meta.sy === '')) {
+                db.meta.sy = sy;
+                if (document.getElementById('metaSY')) document.getElementById('metaSY').value = sy;
+            }
+
+            await saveData();
+
+            document.getElementById('newStuName').value = '';
+            document.getElementById('newStuSY').value = '';
+            document.getElementById('newStuLRN').value = '';
+            document.getElementById('newStuAge').value = '';
+
+            syncSubjectHeader();
+            refreshDropdowns();
+            renderManagement();
+        }
+
+        function addSubject() {
+            const name = document.getElementById('newSubName').value.trim();
+            if (!name) return;
+            db.students.forEach(s => {
+                if (!s.subjects) s.subjects = [];
+                if (!s.subjects.find(sub => sub.title === name)) {
+                    s.subjects.push({ title: name, semester: 'Full Year', quarters: { q1: getTemplate(), q2: getTemplate(), q3: getTemplate(), q4: getTemplate() } });
+                }
+            });
+            saveData();
+            document.getElementById('newSubName').value = '';
+            refreshDropdowns();
+            renderManagement();
+            document.getElementById('subSelect').value = name;
+            syncSubjectHeader();
+        }
+
+        async function syncEnrolledStudents(btn) {
+            const gradeLevel = document.getElementById('syncStuGrade').value.trim();
+            const section = document.getElementById('syncStuSection').value.trim();
+
+            if (!gradeLevel || !section) {
+                return alert("Please enter both the Grade Level and Section to synchronize.");
+            }
+
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Syncing...';
+            btn.disabled = true;
+
+            try {
+                // Fetch the officially enrolled students from the main system database
+                const res = await fetch(`api/enrolled-students?gradeLevel=${encodeURIComponent(gradeLevel)}&section=${encodeURIComponent(section)}`);
+                const list = await res.json();
+
+                if (!list || list.length === 0) {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    return alert(`No enrolled students found for Grade ${gradeLevel} - ${section} in the central database.\nPlease check Unified Hub -> Pre-Registration or Academic Setup.`);
+                }
+
+                // Make sure the class exists/is loaded in the Grading system
+                let targetClass = currentClasses.find(c => c.gradeLevel === gradeLevel && c.section === section);
+                let classId = null;
+
+                if (!targetClass) {
+                    const clsRes = await fetch('api/classes', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ teacher: loggedInUser, gradeLevel, section, sy: '' })
+                    });
+                    const clsData = await clsRes.json();
+                    classId = clsData.classId;
+                    targetClass = { id: classId, gradeLevel, section, teacher: loggedInUser };
+                    currentClasses.push(targetClass);
+                } else {
+                    classId = targetClass.id;
+                }
+
+                if (currentClassId !== classId) {
+                    await loadClassById(classId);
+                }
+
+                if (!db.students) db.students = [];
+
+                let addedCount = 0;
+
+                // Sync subjects setup logic based on the existing pattern
+                let subjects = [];
+                if (db.students.length > 0) {
+                    subjects = JSON.parse(JSON.stringify(db.students[0].subjects)).map(s => {
+                        Object.keys(s.quarters).forEach(q => {
+                            s.quarters[q].ww = s.quarters[q].ww.map(() => '');
+                            s.quarters[q].pt = s.quarters[q].pt.map(() => '');
+                            s.quarters[q].qa = s.quarters[q].qa.map(() => '');
+                        });
+                        return s;
+                    });
+                } else {
+                    try {
+                        const subRes = await fetch('api/subjects?gradeLevel=' + encodeURIComponent(gradeLevel));
+                        const subList = await subRes.json();
+                        if (subList && subList.length > 0) {
+                            subjects = subList.map(s => ({
+                                title: s.subject_name,
+                                semester: s.semester || 'Full Year',
+                                quarters: { q1: getTemplate(), q2: getTemplate(), q3: getTemplate(), q4: getTemplate() }
+                            }));
+                        } else {
+                            subjects = [{ title: 'General', semester: 'Full Year', quarters: { q1: getTemplate(), q2: getTemplate(), q3: getTemplate(), q4: getTemplate() } }];
+                        }
+                    } catch (e) {
+                        subjects = [{ title: 'General', semester: 'Full Year', quarters: { q1: getTemplate(), q2: getTemplate(), q3: getTemplate(), q4: getTemplate() } }];
+                    }
+                }
+
+                // Add missing students to the grading book
+                list.forEach(stu => {
+                    const lrn = stu.lrn;
+                    if (!db.students.find(s => s.lrn === lrn)) {
+                        db.students.push({
+                            id: stu.student_id.toString(),
+                            name: `${stu.last_name}, ${stu.first_name}`,
+                            lrn: lrn,
+                            gender: stu.gender,
+                            gradeLevel: stu.grade_level,
+                            section: stu.section_name,
+                            age: '',
+                            subjects: JSON.parse(JSON.stringify(subjects)),
+                            attendance: {
+                                days: Array(10).fill(''),
+                                present: Array(10).fill(''),
+                                absent: Array(10).fill('')
+                            }
+                        });
+                        addedCount++;
+                    }
+                });
+
+                await saveData();
+
+                document.getElementById('syncStuGrade').value = '';
+                document.getElementById('syncStuSection').value = '';
+
+                refreshDropdowns();
+                renderManagement();
+                renderHomeTable();
+
+                alert(`Successfully synced ${addedCount} officially enrolled student(s)!`);
+
+            } catch (e) {
+                console.error(e);
+                alert("Failed to sync students due to a server error.");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function syncAcademicSubjects(btn) {
+            if (!currentClassId) return alert("Select a class first!");
+            if (!db.students || db.students.length === 0) return alert("Add at least 1 student first so subjects can be attached to them.");
+
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Syncing...';
+            btn.disabled = true;
+
+            try {
+                const gradeLevel = db.students[0].gradeLevel;
+                const res = await fetch('api/subjects?gradeLevel=' + encodeURIComponent(gradeLevel));
+                const list = await res.json();
+
+                if (!list.length) {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    return alert(`No subjects found for Grade ${gradeLevel} in the centralized Academic Setup.\nPlease register them via Unified Hub -> Academic Setup.`);
+                }
+
+                let addedCount = 0;
+                list.forEach(item => {
+                    db.students.forEach(s => {
+                        if (!s.subjects) s.subjects = [];
+                        if (!s.subjects.find(sub => sub.title === item.subject_name)) {
+                            s.subjects.push({
+                                title: item.subject_name,
+                                semester: item.semester || 'Full Year',
+                                quarters: { q1: getTemplate(), q2: getTemplate(), q3: getTemplate(), q4: getTemplate() }
+                            });
+                            addedCount++;
+                        } else {
+                            const subj = s.subjects.find(sub => sub.title === item.subject_name);
+                            subj.semester = item.semester || 'Full Year';
+                        }
+                    });
+                });
+                await saveData();
+                refreshDropdowns();
+                renderManagement();
+                renderHomeTable();
+                alert(`Successfully synced ${list.length} centralized subject(s)!`);
+            } catch (e) {
+                console.error(e);
+                alert("Failed to sync subjects via API.");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        function syncSubjectHeader() {
+            document.getElementById('metaSubjectName').value = document.getElementById('subSelect').value;
+            updateMeta();
+        }
+
+        function refreshDropdowns() {
+            const fGrade = document.getElementById('filterGradeSelect');
+            const fSec = document.getElementById('filterSectionSelect');
+            const rGrade = document.getElementById('rcGradeSelect');
+            const rSec = document.getElementById('rcSectionSelect');
+
+            const grades = [...new Set(currentClasses.map(c => c.gradeLevel))];
+            let activeGrade = grades[0] || '';
+            let activeSection = '';
+
+            const activeClass = currentClasses.find(c => c.id === currentClassId);
+            if (activeClass) {
+                activeGrade = activeClass.gradeLevel;
+                activeSection = activeClass.section;
+            }
+
+            const gradeOptions = grades.map(g => `<option value="${g}" ${g === activeGrade ? 'selected' : ''}>${g}</option>`).join('');
+            if (fGrade) fGrade.innerHTML = gradeOptions;
+            if (rGrade) rGrade.innerHTML = gradeOptions;
+
+            const sections = currentClasses.filter(c => c.gradeLevel === activeGrade).map(c => c.section);
+            if (!activeSection) activeSection = sections[0] || '';
+
+            const secOptions = sections.map(sec => `<option value="${sec}" ${sec === activeSection ? 'selected' : ''}>${sec}</option>`).join('');
+            if (fSec) fSec.innerHTML = secOptions;
+            if (rSec) rSec.innerHTML = secOptions;
+
+            const filteredStudents = getFilteredStudents();
+
+            if (db.students && db.students.length > 0 && db.students[0].subjects) {
+                const titles = db.students[0].subjects.map(s => s.title);
+                const currSub = document.getElementById('subSelect').value;
+                document.getElementById('subSelect').innerHTML = titles.map(t => `<option value="${t}" ${titles.includes(currSub) ? (t === currSub ? 'selected' : '') : ''}>${t}</option>`).join('');
+            }
+            const currRcStu = document.getElementById('stuSelect').value;
+            document.getElementById('stuSelect').innerHTML = filteredStudents.map(s => `<option value="${s.id}" ${s.id == currRcStu ? 'selected' : ''}>${s.name}</option>`).join('');
+            const currStu = document.getElementById('stuSelectHome').value;
+            document.getElementById('stuSelectHome').innerHTML = filteredStudents.map(s => `<option value="${s.id}" ${s.id == currStu ? 'selected' : ''}>${s.name}</option>`).join('');
+        }
+
+        function removeSubject(title) {
+            if (confirm(`Are you sure you want to delete ${title}? This removes it for ALL students.`)) {
+                db.students.forEach(s => {
+                    s.subjects = s.subjects.filter(sub => sub.title !== title);
+                });
+                saveData();
+                refreshDropdowns();
+                renderManagement();
+                renderHomeTable();
+            }
+        }
+
+        function editStudentInfo(index) {
+            const s = db.students[index];
+            if (!s) return;
+
+            const name = prompt("Edit First & Last Name:", s.name);
+            if (name === null) return;
+            const lrn = prompt("Edit LRN:", s.lrn || '');
+            if (lrn === null) return;
+            const gender = prompt("Edit Gender (Male / Female):", s.gender);
+            if (gender === null) return;
+            const gradeLevel = prompt("Edit Grade Level:", s.gradeLevel || '');
+            if (gradeLevel === null) return;
+            const section = prompt("Edit Section:", s.section || '');
+            if (section === null) return;
+            const age = prompt("Edit Age:", s.age || '');
+            if (age === null) return;
+
+            s.name = name.trim();
+            s.lrn = lrn.trim();
+            if (gender.toLowerCase() === 'male' || gender.toLowerCase() === 'female') {
+                s.gender = gender.charAt(0).toUpperCase() + gender.slice(1).toLowerCase();
+            }
+            s.gradeLevel = gradeLevel.trim();
+            s.section = section.trim();
+            s.age = age;
+
+            saveData();
+            renderManagement();
+            refreshDropdowns();
+            renderHomeTable();
+        }
+
+        function renderManagement() {
+            document.getElementById('stuManageBody').innerHTML = db.students.map((s, i) => `
+                <tr>
+                    <td>${s.name}</td><td>${s.gender}</td><td>${s.gradeLevel || ''}</td><td>${s.section || ''}</td><td>${s.age || ''}</td>
+                    <td>
+                        <button class="no-print" onclick="editStudentInfo(${i})" style="background:#007bff; color:white; border:none; padding:4px 8px; cursor:pointer; border-radius:3px; margin-right:5px;">Edit</button>
+                        <button class="no-print" onclick="if(confirm('Delete ${s.name}?')){ db.students.splice(${i},1); saveData(); renderManagement(); refreshDropdowns(); }" style="background:#dc3545; color:white; border:none; padding:4px 8px; cursor:pointer; border-radius:3px;">Remove</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            if (db.students.length > 0 && db.students[0].subjects) {
+                document.getElementById('subManageBody').innerHTML = db.students[0].subjects.map((sub, i) => `
+                    <tr>
+                        <td>${sub.title}</td>
+                        <td><button class="no-print" onclick="removeSubject('${esc(sub.title)}')" style="color:red; cursor:pointer;">Remove</button></td>
+                    </tr>
+                `).join('');
+            } else {
+                document.getElementById('subManageBody').innerHTML = '';
+            }
+        }
+
+        function renderReportCard() {
+            const stuId = document.getElementById('stuSelect').value;
+            if (!stuId) return;
+            const stu = db.students.find(s => s.id == stuId);
+            if (!stu) return;
+
+            const w = db.settings.weights;
+
+            // Ensure attendance object exists
+            if (!stu.attendance) {
+                stu.attendance = { days: Array(10).fill(''), present: Array(10).fill(''), absent: Array(10).fill('') };
+            }
+
+            const att = stu.attendance;
+            const sum = (arr) => arr.reduce((a, b) => a + (Number(b) || 0), 0);
+            const totalDays = sum(att.days);
+            const totalPresent = sum(att.present);
+            const totalAbsent = sum(att.absent);
+
+            let rcHTML = `
+            <style>
+                @import url('https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap');
+                
+                .report-card-print {
+                    background: #e4e6e9;
+                    padding: 30px 0;
+                }
+                .rc-page {
+                    width: 280mm; 
+                    height: 200mm; 
+                    padding: 6mm 10mm; /* Reverted to safer padding */
+                    margin: 0 auto 30px auto;
+                    background: white;
+                    /* Removed all borders and shadows to eliminate stray lines */
+                    box-sizing: border-box;
+                    font-family: "Times New Roman", Times, serif;
+                    position: relative;
+                    color: #000;
+                    overflow: hidden; 
+                    page-break-after: always;
+                    display: block;
+                }
+                .rc-page:last-child {
+                    page-break-after: auto;
+                    margin-bottom: 0;
+                }
+                @media print {
+                    @page { size: landscape; margin: 0; }
+                    body { margin: 0 !important; padding: 0 !important; background: white !important; }
+                    .no-print, .filter-group, .btn-action, .no-print-rc { display: none !important; }
+                    .report-card-print { padding: 0 !important; margin: 0 !important; background: white !important; }
+                    .rc-page { 
+                        margin: 0 !important; 
+                        padding: 8mm 12mm !important;
+                        border: none !important; 
+                        box-shadow: none !important;
+                        page-break-after: always !important;
+                    }
+                    .rc-page:last-child { page-break-after: auto !important; }
+                }
+                .rc-spread {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 12mm;
+                    height: 100%;
+                }
+                .rc-col {
+                    display: flex;
+                    flex-direction: column;
+                    height: 100%;
+                }
+                .rc-header {
+                    text-align: center;
+                    line-height: 1.1;
+                }
+                .rc-school-name {
+                    font-weight: bold;
+                    font-size: 18px;
+                    margin: 2px 0;
+                    font-family: serif;
+                    letter-spacing: 0.5px;
+                }
+                .rc-section-title {
+                    text-align: center;
+                    font-weight: bold;
+                    font-size: 11px;
+                    margin-bottom: 3px;
+                    text-transform: uppercase;
+                }
+                .rc-info-line {
+                    border-bottom: 1px solid #000;
+                    margin-bottom: 2px;
+                    display: flex;
+                    align-items: flex-end;
+                    font-size: 10px;
+                    min-height: 16px;
+                }
+                .rc-info-label {
+                    font-weight: normal;
+                    margin-right: 5px;
+                    white-space: nowrap;
+                    font-size: 9px;
+                }
+                .rc-info-val {
+                    flex-grow: 1;
+                    text-align: center;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    font-size: 10px;
+                }
+                .rc-table, .rc-values-table, .rc-attendance-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    font-size: 8px; /* Slightly smaller for better fit */
+                    margin-bottom: 6px;
+                    table-layout: fixed;
+                }
+                .rc-table th, .rc-table td, 
+                .rc-attendance-table th, .rc-attendance-table td,
+                .rc-values-table th, .rc-values-table td {
+                    border: 1px solid #000;
+                    padding: 1px 3px;
+                    text-align: center;
+                    min-height: 18px; 
+                    box-sizing: border-box;
+                    line-height: 1.1;
+                    word-break: break-word; /* Prevent overlap by wrapping */
+                    vertical-align: middle;
+                }
+                .rc-table th:first-child, .rc-table td:first-child {
+                    width: 55%; /* Subjects column */
+                    text-align: left;
+                    padding-left: 5px;
+                }
+                .rc-table th:nth-child(2), .rc-table td:nth-child(2) { width: 10%; }
+                .rc-table th:nth-child(3), .rc-table td:nth-child(3) { width: 10%; }
+                /* Semester Final Grade column width */
+                .rc-table th[rowspan="2"]:last-child, .rc-table td:last-child { width: 25%; }
+
+                .rc-values-table th:nth-child(1) { width: 20%; }
+                .rc-values-table th:nth-child(2) { width: 45%; }
+                .rc-values-table th.q-col { width: 8.75%; }
+
+                .rc-table th, .rc-values-table th {
+                    background: #d9d2e9; 
+                    text-transform: uppercase;
+                    font-size: 8.5px;
+                }
+                .rc-subj-cat {
+                    background: #efefef;
+                    font-weight: bold;
+                    text-align: left;
+                    padding: 2px 8px;
+                    font-size: 8.5px;
+                    border: 1px solid #000;
+                    height: 16px !important;
+                    text-transform: uppercase;
+                }
+                .rc-attendance-table th {
+                    background: #fff;
+                }
+                .rc-sig-block {
+                    margin-top: 15px; /* Increased top spacing */
+                    display: flex;
+                    justify-content: space-between;
+                    text-align: center;
+                    font-size: 9px;
+                    gap: 15px; /* Added gap between items */
+                }
+                .rc-sig-item {
+                    flex: 1; /* Allow equal width */
+                    min-width: 0; /* Prevent flex overflow */
+                }
+                .rc-sig-line {
+                    border-bottom: 1px solid #000;
+                    margin-bottom: 6px; /* Increased gap between line and name/label */
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    font-size: 10px;
+                    padding-top: 30px; /* More space for the actual signature */
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+                .rc-box-section {
+                    border: 1px solid #000;
+                    padding: 5px;
+                    margin-top: 8px;
+                    font-size: 9px;
+                }
+                .rc-logo {
+                    width: 65px;
+                    height: 65px;
+                    object-fit: contain;
+                }
+                .rc-sf9-tag {
+                    align-self: flex-end;
+                    font-size: 9px;
+                    font-weight: normal;
+                }
+                .blue-bar {
+                    background: #002060;
+                    color: white;
+                    text-align: center;
+                    font-weight: bold;
+                    padding: 2px;
+                    margin: 5px 0;
+                    font-size: 12px;
+                }
+                .rc-gen-avg-box {
+                    font-weight: bold;
+                    background: #fff;
+                    border: 2px solid #000 !important;
+                }
+                @media print {
+                    .report-card-print { padding: 0; background: white; }
+                    .rc-page {
+                        margin: 0;
+                        box-shadow: none;
+                        page-break-after: always;
+                    }
+                    .rc-page:last-child { page-break-after: auto; }
+                    .no-print { display: none; }
+                    @page { size: landscape; margin: 0; }
+                }
+            </style>
+            <div class="report-card-print">
+                <!-- PAGE 1: OUTSIDE (ATTENDANCE & FRONT) -->
+                <div class="rc-page">
+                    <div class="rc-spread">
+                        <!-- LEFT COLUMN: ATTENDANCE & SIGNATURES -->
+                        <div class="rc-col">
+                            <div class="rc-section-title" style="font-size: 14px; margin-top: 10px;">REPORT ON ATTENDANCE</div>
+                            <table class="rc-attendance-table">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2">Month</th>
+                                        <th colspan="6">First Semester</th>
+                                        <th colspan="4">Second Semester</th>
+                                        <th rowspan="2">Total</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Jul</th><th>Aug</th><th>Sept</th><th>Oct</th><th>Nov</th><th>Dec</th>
+                                        <th>Jan</th><th>Feb</th><th>Mar</th><th>April</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align:left">No. of school days</td>
+                                        ${att.days.map((v, i) => `<td contenteditable="true" onblur="updateAttendance('${stu.id}', 'days', ${i}, this.innerText)">${v}</td>`).join('')}
+                                        <td style="font-weight:bold">${totalDays}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:left">No. of days present</td>
+                                        ${att.present.map((v, i) => `<td contenteditable="true" onblur="updateAttendance('${stu.id}', 'present', ${i}, this.innerText)">${v}</td>`).join('')}
+                                        <td style="font-weight:bold">${totalPresent}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:left">No. of days absent</td>
+                                        ${att.absent.map((v, i) => `<td contenteditable="true" onblur="updateAttendance('${stu.id}', 'absent', ${i}, this.innerText)">${v}</td>`).join('')}
+                                        <td style="font-weight:bold">${totalAbsent}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="rc-section-title" style="margin-top: 50px; font-size: 12px;">PARENT'S / GUARDIAN'S SIGNATURE</div>
+                            <div style="margin-top: 10px; padding: 0 10px;">
+                                <div style="font-weight:bold; font-size:10px; margin-bottom: 10px;">First Semester</div>
+                                <div class="rc-info-line" style="margin-bottom: 20px;"><span class="rc-info-label" style="width:80px;">1st Quarter</span> <span class="rc-info-val"></span></div>
+                                <div class="rc-info-line" style="margin-bottom: 20px;"><span class="rc-info-label" style="width:80px;">2nd Quarter</span> <span class="rc-info-val"></span></div>
+                                
+                                <div style="font-weight:bold; font-size:10px; margin-top: 20px; margin-bottom: 10px;">Second Semester</div>
+                                <div class="rc-info-line" style="margin-bottom: 20px;"><span class="rc-info-label" style="width:80px;">3rd Quarter</span> <span class="rc-info-val"></span></div>
+                                <div class="rc-info-line" style="margin-bottom: 20px;"><span class="rc-info-label" style="width:80px;">4th Quarter</span> <span class="rc-info-val"></span></div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN: FRONT COVER -->
+                        <div class="rc-col">
+                            <div class="rc-sf9-tag">School Form 9 A - SHS</div>
+                            <div style="display:flex; justify-content:center; align-items:center; gap: 20px; margin-top: 5px;">
+                                <img src="${db.meta.logoLeft}" class="rc-logo">
+                                <div class="rc-header">
+                                    <div style="font-size: 11px;">Republic of the Philippines</div>
+                                    <div style="font-weight: bold; font-size: 12px;">Department of Education</div>
+                                    <div style="font-size: 11px;">Region VII</div>
+                                    <div style="font-size: 11px;">Division of Negros Oriental</div>
+                                    <div style="font-size: 11px;">Siaton 2 District</div>
+                                    <div class="rc-school-name" contenteditable="true" onblur="db.meta.schoolName = this.innerText; saveData();">${db.meta.schoolName || 'MANTIQUIL MASALIGAN HIGH SCHOOL'}</div>
+                                </div>
+                                <img src="${db.meta.logoRight}" class="rc-logo" style="width:50px;">
+                            </div>
+                            <div class="blue-bar">Senior High School Department</div>
+                            <div style="text-align:center; font-weight:bold; font-size: 11px;">School ID No.: <span contenteditable="true" onblur="db.meta.schoolID = this.innerText; saveData();">${db.meta.schoolID || '312939'}</span></div>
+
+                            <div style="margin-top: 20px;">
+                                <div class="rc-info-line"><span class="rc-info-label">Name:</span> <span class="rc-info-val" style="border-bottom: 2px solid #000;">${stu.name}</span></div>
+                                <div style="display:grid; grid-template-columns: 0.8fr 1.2fr; gap: 10px;">
+                                    <div class="rc-info-line"><span class="rc-info-label">Age:</span> <span class="rc-info-val">${stu.age || ''}</span></div>
+                                    <div class="rc-info-line"><span class="rc-info-label">LRN #:</span> <span class="rc-info-val">${stu.lrn || ''}</span></div>
+                                </div>
+                                <div style="display:grid; grid-template-columns: 0.8fr 1.2fr; gap: 10px;">
+                                    <div class="rc-info-line"><span class="rc-info-label">Grade:</span> <span class="rc-info-val">${stu.gradeLevel || ''}</span></div>
+                                    <div class="rc-info-line"><span class="rc-info-label">Sex:</span> <span class="rc-info-val">${stu.gender}</span></div>
+                                </div>
+                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                    <div class="rc-info-line"><span class="rc-info-label">School Year:</span> <span class="rc-info-val">${db.meta.sy || ''}</span></div>
+                                    <div class="rc-info-line"><span class="rc-info-label">Section:</span> <span class="rc-info-val">${stu.section || ''}</span></div>
+                                </div>
+                                <div class="rc-info-line"><span class="rc-info-label">Track / Strand:</span> <span class="rc-info-val">${db.meta.track || ''}</span></div>
+                                <div class="rc-info-line"><span class="rc-info-label">Elective:</span> <span class="rc-info-val"></span></div>
+                            </div>
+
+                            <div class="rc-box-section" style="margin-top: 15px; line-height: 1.4;">
+                                <div>Dear Parent:</div>
+                                <div style="text-indent: 20px; margin-top: 5px;">This report card shows the ability and progress your child has made in the different learning areas as well as his/her core values.</div>
+                                <div style="text-indent: 20px;">The school welcomes you should you desire to know more about your child's progress.</div>
+                                
+                                <div class="rc-sig-block" style="margin-top: 20px;">
+                                    <div class="rc-sig-item">
+                                        <div class="rc-sig-line" contenteditable="true" onblur="db.meta.principal = this.innerText; saveData();">${db.meta.principal || 'MELINDA A. MERO'}</div>
+                                        <div>School TIC</div>
+                                    </div>
+                                    <div class="rc-sig-item">
+                                        <div class="rc-sig-line">${db.meta.teacher || ''}</div>
+                                        <div>Teacher</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rc-box-section" style="margin-top: 10px;">
+                                <div style="font-weight:bold; text-align:center; margin-bottom: 5px;">Certificate of Transfer</div>
+                                <div class="rc-info-line"><span class="rc-info-label">Admitted to Grade:</span> <span class="rc-info-val"></span> <span class="rc-info-label">Section:</span> <span class="rc-info-val"></span></div>
+                                <div class="rc-info-line"><span class="rc-info-label">Eligible for Admission to Grade:</span> <span class="rc-info-val"></span></div>
+                                <div class="rc-sig-block" style="margin-top: 20px;">
+                                    <div class="rc-sig-item"><div class="rc-sig-line" contenteditable="true" onblur="db.meta.principal = this.innerText; saveData();">${db.meta.principal || 'MELINDA A. MERO'}</div>School TIC</div>
+                                    <div class="rc-sig-item"><div class="rc-sig-line">${db.meta.teacher || ''}</div>Teacher</div>
+                                </div>
+                            </div>
+
+                            <div class="rc-box-section" style="margin-top: 5px;">
+                                <div style="font-weight:bold; text-align:center; margin-bottom: 5px;">Cancellation of Eligibility to Transfer</div>
+                                <div class="rc-info-line" style="margin-bottom: 5px;"><span class="rc-info-label">Admitted in:</span> <span class="rc-info-val"></span></div>
+                                <div class="rc-sig-block" style="margin-top: 0;">
+                                    <div class="rc-info-line" style="flex: 1.2; border-bottom: 1px solid #000; margin-bottom: 5px;"><span class="rc-info-label">Date:</span> <span class="rc-info-val"></span></div>
+                                    <div class="rc-sig-item" style="flex: 1; text-align:center;">
+                                        <div class="rc-sig-line" style="padding-top: 15px;" contenteditable="true" onblur="db.meta.principal = this.innerText; saveData();">${db.meta.principal || 'MELINDA A. MERO'}</div>
+                                        <div>School TIC</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAGE 2: INSIDE (GRADES & VALUES) -->
+                <div class="rc-page">
+                    <div class="rc-spread">
+                        <!-- LEFT COLUMN: ACADEMIC PROGRESS -->
+                        <div class="rc-col">
+                            <div class="rc-section-title" style="margin-top:10px; font-size: 14px;">REPORT ON LEARNING PROGRESS AND ACHIEVEMENT</div>
+                            ${renderAcademicContent(stu, w)}
+                        </div>
+
+                        <!-- RIGHT COLUMN: OBSERVED VALUES -->
+                        <div class="rc-col">
+                            <div class="rc-section-title" style="margin-top:10px; font-size: 14px;">REPORT ON LEARNER'S OBSERVED VALUES</div>
+                            <table class="rc-values-table">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2">CORE VALUES</th>
+                                        <th rowspan="2">BEHAVIOR STATEMENTS</th>
+                                        <th colspan="4">QUARTER</th>
+                                    </tr>
+                                    <tr><th class="q-col">1</th><th class="q-col">2</th><th class="q-col">3</th><th class="q-col">4</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td rowspan="2" style="font-weight:bold;">1. Maka-Diyos</td><td>Expresses one's spiritual beliefs while respecting the spiritual beliefs of others</td><td contenteditable="true">AO</td><td contenteditable="true">AO</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                                    <tr><td>Shows adherence to ethical principles by upholding truth</td><td contenteditable="true">AO</td><td contenteditable="true">AO</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                                    <tr><td rowspan="2" style="font-weight:bold;">2. Makatao</td><td>Is sensitive to individual, social, and cultural differences</td><td contenteditable="true">AO</td><td contenteditable="true">AO</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                                    <tr><td>Demonstrates contributions toward solidarity</td><td contenteditable="true">AO</td><td contenteditable="true">AO</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                                    <tr><td style="font-weight:bold;">3. Maka-Kalikasan</td><td>Cares for the environment and utilizes resources wisely, judiciously, and economically</td><td contenteditable="true">AO</td><td contenteditable="true">AO</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                                    <tr><td rowspan="2" style="font-weight:bold;">4. Makabansa</td><td>Demonstrates pride in being a Filipino; exercises the rights and responsibilities of a Filipino citizen</td><td contenteditable="true">AO</td><td contenteditable="true">AO</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                                    <tr><td>Demonstrates appropriate behavior in carrying out activities in the school, community, and country</td><td contenteditable="true">AO</td><td contenteditable="true">AO</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                                </tbody>
+                            </table>
+                            
+                            <div style="margin-top: 15px;">
+                                <div style="margin-bottom: 20px;">
+                                    <div style="font-weight:bold; font-size: 10px; margin-bottom: 5px;">Observed Values</div>
+                                    <table style="width: 100%; font-size: 9px; border-collapse: collapse;">
+                                        <tr><td style="font-weight:bold; width: 40px; border: 1px solid #000; padding: 2px;">Marking</td><td style="font-weight:bold; border: 1px solid #000; padding: 2px;">Non-numerical Rating</td></tr>
+                                        <tr><td style="border: 1px solid #000; padding: 2px;">AO</td><td style="border: 1px solid #000; padding: 2px;">Always Observed</td></tr>
+                                        <tr><td style="border: 1px solid #000; padding: 2px;">SO</td><td style="border: 1px solid #000; padding: 2px;">Sometimes Observed</td></tr>
+                                        <tr><td style="border: 1px solid #000; padding: 2px;">RO</td><td style="border: 1px solid #000; padding: 2px;">Rarely Observed</td></tr>
+                                        <tr><td style="border: 1px solid #000; padding: 2px;">NO</td><td style="border: 1px solid #000; padding: 2px;">Not Observed</td></tr>
+                                    </table>
+                                </div>
+                                <div style="margin-top: 15px;">
+                                    <div style="font-weight:bold; font-size: 10px; margin-bottom: 5px;">Learner Progress and Achievement</div>
+                                    <table style="width: 100%; font-size: 8px; border-collapse: collapse;">
+                                        <thead>
+                                            <tr><th style="border: 1px solid #000; padding: 2px; background: #d9d2e9;">Descriptors</th><th style="border: 1px solid #000; padding: 2px; background: #d9d2e9;">Grading Scale</th><th style="border: 1px solid #000; padding: 2px; background: #d9d2e9;">Remarks</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td style="border: 1px solid #000; padding: 2px;">Outstanding</td><td style="border: 1px solid #000; padding: 2px;">90 - 100</td><td style="border: 1px solid #000; padding: 2px;">Passed</td></tr>
+                                            <tr><td style="border: 1px solid #000; padding: 2px;">Very Satisfactory</td><td style="border: 1px solid #000; padding: 2px;">85 - 89</td><td style="border: 1px solid #000; padding: 2px;">Passed</td></tr>
+                                            <tr><td style="border: 1px solid #000; padding: 2px;">Satisfactory</td><td style="border: 1px solid #000; padding: 2px;">80 - 84</td><td style="border: 1px solid #000; padding: 2px;">Passed</td></tr>
+                                            <tr><td style="border: 1px solid #000; padding: 2px;">Fairly Satisfactory</td><td style="border: 1px solid #000; padding: 2px;">75 - 79</td><td style="border: 1px solid #000; padding: 2px;">Passed</td></tr>
+                                            <tr><td style="border: 1px solid #000; padding: 2px;">Did Not Meet Expectations</td><td style="border: 1px solid #000; padding: 2px;">Below 75</td><td style="border: 1px solid #000; padding: 2px;">Failed</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+
+            document.getElementById('reportContent').innerHTML = rcHTML;
+        }
+
+        function updateAttendance(stuId, type, idx, val) {
+            const stu = db.students.find(s => s.id === stuId);
+            if (stu && stu.attendance) {
+                stu.attendance[type][idx] = val;
+                saveData();
+                renderReportCard(); // Refresh to update totals
+            }
+        }
+
+        function uploadLogo(side, input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                db.meta[side] = e.target.result;
+                saveData();
+                if (currentView === 'report') renderReportCard();
+                alert("Logo updated!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderAcademicContent(stu, w) {
+            const subjects = stu.subjects || [];
+
+            // Hardcoded categories based on the image for matching
+            const coreSubjNames = [
+                "Oral Communication",
+                "Komunikasyon at Pananaliksik sa Wika at Kulturang Pilipino",
+                "Physical Education and Health",
+                "21st Century Literature from the Philippines",
+                "Earth and Life Science",
+                "Introduction to the Philosophy of the Human Person",
+                "Reading and Writing Skills",
+                "Pagbasa at Pagsusuri ng Iba't-ibang Teksto Tungo sa Pananaliksik",
+                "Understaning Culture Society and Politics",
+                "General Mathematics",
+                "P.E. and Health 2"
+            ];
+            const appliedSubjNames = ["Practical Research I", "Practical Research II"];
+            const specializedSubjNames = ["Horticulture NC III"];
+
+            const coreSubjects = subjects.filter(s => coreSubjNames.some(cn => s.title.toLowerCase().includes(cn.toLowerCase())));
+            const appliedSubjects = subjects.filter(s => appliedSubjNames.some(cn => s.title.toLowerCase().includes(cn.toLowerCase())));
+            const specializedSubjects = subjects.filter(s => specializedSubjNames.some(cn => s.title.toLowerCase().includes(cn.toLowerCase())));
+
+            // Any other subjects go to Core if not matched
+            const otherSubjects = subjects.filter(s =>
+                !coreSubjects.includes(s) &&
+                !appliedSubjects.includes(s) &&
+                !specializedSubjects.includes(s)
+            );
+
+            const firstSemCore = coreSubjects.filter(s => ["Oral", "Komunikasyon", "Physical", "21st", "Earth", "Introduction"].some(k => s.title.includes(k)));
+            const secondSemCore = coreSubjects.filter(s => ["Reading", "Pagbasa", "Understan", "General", "P.E."].some(k => s.title.includes(k)));
+
+            // If we don't have enough data to split, just put all in Core
+            const renderSemTable = (title, q1, q2, subjs) => {
+                let html = `
+                    <div style="font-weight:bold; font-size: 11px; margin-top: 5px; margin-bottom: 2px;">${title}</div>
+                    <table class="rc-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">SUBJECTS</th>
+                                <th colspan="2">QUARTER</th>
+                                <th rowspan="2">SEMESTER FINAL GRADE</th>
+                            </tr>
+                            <tr><th>${q1}</th><th>${q2}</th></tr>
+                        </thead>
+                        <tbody>`;
+
+                let semSum = 0, semCount = 0;
+
+                const addCategory = (catName, list) => {
+                    if (list.length === 0 && catName !== "Core Subjects") return '';
+                    let catHtml = `<tr class="rc-subj-cat"><td colspan="4">${catName}</td></tr>`;
+                    list.forEach(sub => {
+                        const g1 = computeFinalQuarter(sub.quarters['q' + q1], w);
+                        const g2 = computeFinalQuarter(sub.quarters['q' + q2], w);
+                        let final = '';
+                        if (g1 !== '' && g2 !== '') {
+                            final = Math.round((Number(g1) + Number(g2)) / 2);
+                            semSum += final; semCount++;
+                        } else if (g1 !== '') final = g1;
+                        else if (g2 !== '') final = g2;
+
+                        catHtml += `<tr>
+                            <td style="text-align:left; padding-left: 10px;">${sub.title}</td>
+                            <td>${g1}</td><td>${g2}</td>
+                            <td style="font-weight:bold;">${final}</td>
+                        </tr>`;
+                    });
+                    if (list.length < 2 && catName === "Core Subjects") {
+                        for (let i = list.length; i < 3; i++) catHtml += `<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>`;
+                    }
+                    return catHtml;
+                };
+
+                // Split subjects by presence in quarters
+                const hasGrades = (s, qA, qB) => {
+                    const gA = computeFinalQuarter(s.quarters['q' + qA], w);
+                    const gB = computeFinalQuarter(s.quarters['q' + qB], w);
+                    return gA !== '' || gB !== '';
+                };
+
+                const semSubjs = subjs.filter(s => hasGrades(s, q1, q2));
+                const coreCat = semSubjs.filter(s => coreSubjNames.some(cn => s.title.toLowerCase().includes(cn.toLowerCase())) || otherSubjects.includes(s));
+                const appCat = semSubjs.filter(s => appliedSubjNames.some(cn => s.title.toLowerCase().includes(cn.toLowerCase())));
+                const specCat = semSubjs.filter(s => specializedSubjNames.some(cn => s.title.toLowerCase().includes(cn.toLowerCase())));
+
+                html += addCategory("Core Subjects", coreCat);
+                html += addCategory("Applied Subjects", appCat);
+                html += addCategory("Specialized Subjects", specCat);
+
+                const genAvg = semCount > 0 ? Math.round(semSum / semCount) : '';
+                html += `
+                        <tr>
+                            <td colspan="3" style="text-align:right; font-weight:bold; padding-right: 15px;">General Average for the Semester</td>
+                            <td class="rc-gen-avg-box">${genAvg}</td>
+                        </tr>
+                    </tbody>
+                </table>`;
+                return html;
+            };
+
+            return renderSemTable("First Semester", 1, 2, subjects) + renderSemTable("Second Semester", 3, 4, subjects);
+        }
+
+        function generateYearlyRows(stu, w) {
+            let html = '';
+            let sum = 0, count = 0;
+            const subjects = stu.subjects || [];
+            subjects.forEach(sub => {
+                const q1 = computeFinalQuarter(sub.quarters.q1, w);
+                const q2 = computeFinalQuarter(sub.quarters.q2, w);
+                const q3 = computeFinalQuarter(sub.quarters.q3, w);
+                const q4 = computeFinalQuarter(sub.quarters.q4, w);
+
+                let final = '';
+                let remarks = '';
+                let vals = [q1, q2, q3, q4].filter(v => v !== '').map(Number);
+
+                if (vals.length === 4) {
+                    final = Math.round((vals[0] + vals[1] + vals[2] + vals[3]) / 4);
+                    sum += final; count++;
+                    remarks = final >= 75 ? 'Passed' : 'Failed';
+                } else if (vals.length > 0) {
+                    final = Math.round(vals.reduce((a, b) => a + b) / vals.length);
+                }
+                html += `<tr><td style="text-align:left;">${sub.title}</td><td>${q1}</td><td>${q2}</td><td>${q3}</td><td>${q4}</td><td style="font-weight:bold;">${final}</td><td>${remarks}</td></tr>`;
+            });
+            const genAvg = count > 0 ? Math.round(sum / count) : '';
+            const genRem = genAvg !== '' ? (genAvg >= 75 ? 'Passed' : 'Failed') : '';
+            html += `<tr><td colspan="5" style="text-align:right; font-weight:bold; padding-right: 10px;">General Average</td><td class="rc-gen-avg-box">${genAvg}</td><td style="font-weight:bold;">${genRem}</td></tr>`;
+            return html;
+        }
+
+        function computeFinalQuarter(q, w) {
+            if (!q) return '';
+            const wwTotal = q.ww.reduce((a, b) => a + Number(b || 0), 0);
+            const ptTotal = q.pt.reduce((a, b) => a + Number(b || 0), 0);
+            const qaTotal = q.qa.reduce((a, b) => a + Number(b || 0), 0);
+
+            const hpsWW = q.hps.ww.reduce((a, b) => a + Number(b || 0), 0);
+            const hpsPT = q.hps.pt.reduce((a, b) => a + Number(b || 0), 0);
+            const hpsQA = q.hps.qa.reduce((a, b) => a + Number(b || 0), 0);
+
+            if (hpsWW === 0 && hpsPT === 0 && hpsQA === 0) return '';
+
+            const wwWS = calculateWS(calculatePS(wwTotal, hpsWW), w.ww);
+            const ptWS = calculateWS(calculatePS(ptTotal, hpsPT), w.pt);
+            const qaWS = calculateWS(calculatePS(qaTotal, hpsQA), w.qa);
+
+            const initial = Number(wwWS) + Number(ptWS) + Number(qaWS);
+            return transmuteGrade(initial);
+        }
+
+        window.onload = () => {
+            if (loggedInRole === 'admin') {
+                loadAdminUsers();
+            } else {
+                loadData();
+            }
+        };
+
+        // --- KEYBOARD NAVIGATION ENHANCEMENT ---
+        document.addEventListener('keydown', function (e) {
+            if (e.target.tagName === 'INPUT' && e.target.type === 'number') {
+                if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    const td = e.target.closest('td');
+                    if (!td) return;
+                    const tr = td.closest('tr');
+                    const tbody = tr.closest('tbody');
+                    if (!tbody) return;
+
+                    const cellIndex = Array.from(tr.children).indexOf(td);
+                    const rows = Array.from(tbody.children);
+                    let rowIndex = rows.indexOf(tr);
+
+                    if (e.key === 'Enter' || e.key === 'ArrowDown') {
+                        while (rowIndex < rows.length - 1) {
+                            rowIndex++;
+                            const nextCell = rows[rowIndex].children[cellIndex];
+                            if (nextCell) {
+                                const nextInput = nextCell.querySelector('input');
+                                if (nextInput) {
+                                    e.preventDefault();
+                                    nextInput.focus();
+                                    nextInput.select();
+                                    break;
+                                }
+                            }
+                        }
+                    } else if (e.key === 'ArrowUp') {
+                        while (rowIndex > 0) {
+                            rowIndex--;
+                            const nextCell = rows[rowIndex].children[cellIndex];
+                            if (nextCell) {
+                                const nextInput = nextCell.querySelector('input');
+                                if (nextInput) {
+                                    e.preventDefault();
+                                    nextInput.focus();
+                                    nextInput.select();
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- DARK MODE TOGGLE ---
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const icon = darkModeToggle.querySelector('i');
+
+        if (localStorage.getItem('dark-mode') === 'enabled') {
+            body.classList.add('dark-mode');
+            icon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('dark-mode', 'enabled');
+                icon.classList.replace('bi-moon-fill', 'bi-sun-fill');
+            } else {
+                localStorage.setItem('dark-mode', 'disabled');
+                icon.classList.replace('bi-sun-fill', 'bi-moon-fill');
+            }
+        });
+    </script>
+</body>
+
+</html>

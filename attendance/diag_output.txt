@@ -1,0 +1,84 @@
+--- Attendance (Active/Pending) ---
+Count: 1
+Array
+(
+    [attendance_id] => 2
+    [student_id] => 2
+    [enrollment_id] => 2
+    [section_id] => 1
+    [date] => 2026-03-09
+    [time_in] => 05:54:02
+    [time_out] => 
+    [status] => Present
+    [recorded_by] => 
+    [admin_comment] => 
+)
+
+--- Attendance (Today) ---
+Count: 1
+Array
+(
+    [attendance_id] => 6
+    [student_id] => 1
+    [enrollment_id] => 1
+    [section_id] => 1
+    [date] => 2026-03-10
+    [time_in] => 05:17:39
+    [time_out] => 18:30:42
+    [status] => Present
+    [recorded_by] => 
+    [admin_comment] => 
+)
+
+--- Attendance JOIN Enrollments ---
+Count: 7
+Array
+(
+    [attendance_id] => 1
+    [student_id] => 1
+    [enrollment_id] => 1
+    [section_id] => 1
+    [date] => 2026-03-06
+    [time_in] => 
+    [time_out] => 
+    [status] => Absent
+    [recorded_by] => 
+    [admin_comment] => 
+)
+
+--- Enrollments JOIN Students ---
+Count: 3
+Array
+(
+    [enrollment_id] => 1
+    [student_id] => 1
+    [section_id] => 1
+    [school_year_id] => 1
+    [enrollment_status] => Enrolled
+)
+
+--- Students JOIN Users ---
+Count: 3
+Array
+(
+    [student_id] => 1
+    [user_id] => 10
+    [lrn] => 12345
+    [first_name] => Carl Martin
+    [last_name] => Endam
+    [gender] => Male
+    [date_of_birth] => 2008-10-30
+    [status] => Active
+)
+
+--- Enrollments JOIN Sections ---
+Count: 3
+Array
+(
+    [enrollment_id] => 1
+    [student_id] => 1
+    [section_id] => 1
+    [school_year_id] => 1
+    [enrollment_status] => Enrolled
+)
+

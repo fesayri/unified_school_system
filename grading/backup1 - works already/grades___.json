@@ -1,0 +1,107 @@
+{
+    "settings": {
+        "weights": {
+            "ww": 0.25,
+            "pt": 0.5,
+            "qa": 0.25
+        }
+    },
+    "students": [
+        {
+            "id": "2026-001",
+            "name": "felex",
+            "subjects": [
+                {
+                    "title": "math",
+                    "scores": {
+                        "ww": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                        ],
+                        "pt": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                        ],
+                        "qa": null
+                    }
+                },
+                {
+                    "title": "English",
+                    "scores": {
+                        "ww": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                        ],
+                        "pt": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                        ],
+                        "qa": null
+                    }
+                },
+                {
+                    "title": "Filipino",
+                    "scores": {
+                        "ww": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                        ],
+                        "pt": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                        ],
+                        "qa": null
+                    }
+                }
+            ]
+        }
+    ]
+}

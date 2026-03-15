@@ -1,0 +1,58 @@
+For enhancements:
+1. Reset button for selected_candidates.php 
+2. Check the ballot vote for printing individual (home.php)
+
+
+
+
+🗳️ Student Voter Instruction Guide
+Welcome to FIX-IT VOTE PRO. Follow these simple steps to ensure your vote is cast correctly and securely.
+
+Step 1: Account Activation
+Before you can vote, you must register your account.
+
+Access the Registration Page: Go to the provided school election link and click Register.
+
+Authorized ID: Enter your Pre-Authorized Student ID provided by the election committee.
+
+Profile Details: Enter your LRN number, full name, grade level, and section.
+
+Profile Photo: Upload a clear JPG or PNG photo of yourself for the digital ballot.
+
+Set Password: Create a secure password that you will use to log in.
+
+Step 2: Entering the Waiting Room
+If you log in before the election officially starts, you will see a Waiting Room screen.
+
+Do not log out. The page automatically checks every 5 seconds to see if the polls have opened.
+
+Automatic Redirect: As soon as the administrator starts the system, you will be automatically taken to your ballot.
+
+Step 3: Casting Your Vote
+The ballot is designed as a step-by-step wizard.
+
+Sequential Voting: You will vote for one position at a time (e.g., President, then Vice President).
+
+Selection Limits: Each position has a specific "Max Vote" limit. You can select up to that many candidates.
+
+Search Feature: Use the search bar within each step to find specific candidates quickly.
+
+Abstain Option: If you do not wish to vote for a specific position, select the ABSTAIN / SKIP button.
+
+Duplicate Prevention: Once a student is selected for a higher office, they may be locked out of lower offices to ensure fair organizational structure.
+
+Step 4: Final Review and Submission
+Review Your Choices: After selecting candidates for all roles, you will reach the Final Ballot Review page.
+
+Verify Selections: Carefully check your list. Once submitted, your choices are permanent and cannot be changed.
+
+Confirm: Click CONFIRM & SUBMIT to cast your vote.
+
+Success Message: You will see a "Ballot Submitted" confirmation screen once your vote is successfully recorded in the database.
+
+Important Notes:
+One Vote Only: The system prevents double-voting. Once you submit, your account is marked as "voted".
+
+Confidentiality: Your individual selections are anonymized in the final tally.
+
+Technical Support: If you encounter an "Access Denied" error during registration, please contact the System Administrator to verify your Student ID.

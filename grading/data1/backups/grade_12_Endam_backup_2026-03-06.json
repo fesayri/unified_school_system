@@ -1,0 +1,3371 @@
+{
+    "meta": {
+        "teacher": "jsayri",
+        "gradeLevel": "12",
+        "section": "12 - Endam",
+        "subjectName": "Democratic Study",
+        "sy": "2025-2026",
+        "track": "TEST",
+        "principal": "",
+        "logoLeft": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUTEhMWFhUXFxgWFxgWGBcbGhgdFxgXGR4YGhoYHSkgGh4lIBYaITEiJS8rLi4uFx8zODMsNygtLisBCgoKDg0OGhAQGy4mHyYtLy03LS0vLTAtLSsvLS4tLS81LS01LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAwADAQEAAAAAAAAAAAAABQYHAQMECAL/xABUEAACAQMBBAUGBg0ICgIDAQABAgMABBESBQYhMQcTIkFRFDJhcYGRQlJyobHCCBUjM2JzgpKTorLB0Rc0Q1NUg7TSFiQ1NkRjs8Pw8aPTVeLyJf/EABoBAQADAQEBAAAAAAAAAAAAAAABAgMEBQb/xAA3EQACAQIEAgcFBgcAAAAAAAAAAQIDEQQSITFBUQUTFCIyYXFSgZGh8BUjNLHB4TNCU2Ki0fH/2gAMAwEAAhEDEQA/ANspSlVLClKUApSlAKUpQClcVzQgUpSgFKYpigFKYpigFKUoBSlcUBzSuK5oBSlKEilKUApSlAKUpQClKUApSse6WZp5dpW1nHcSRJJGuQrMFyzuNTKrDVwXvqG0ldjdmm7S3itLf7/cwxnwaRQfzc5qtX3SxsyPgJXkP/LjbH5zAD56pH+guzrfjdXJJPHtyLHn04Ha+c0+2mwoOCxpIR4QvJ+s4x89cqxWb+HCUvRGvVNbtImrjpsiPC3s5ZD+E6r+yHPzV5P5T9py/edmEeBKzN8+lRUfJ0m2qcIbVz4fe4x82T81eCfpWlPmW0Y+VIzfQorRLFy8NK3qxlpreROHebeKTzYI4x8hB/1HNdbPvG/O5RPbCP2YzVWm6TL4+b1C+qMn9pjXil392g39Pp+SkY+rVlh8c/ZXxH3S5l0+1G3X8/aOPVI/1UFfht0tqN521JPZJP8AuYVRJN7r9ud3L7CF/ZArputr3o09Zc3I1oHXM0gyrZwww3I4Puq3YsW95x+BGalyZfD0f3p87ach9s5+mSn8m9z/APkH/Nk/+ys5balwedxOfXLJ/mr8HaE39dL+kk/zVPYMV/UXwGen7JPb37MmsZEja6kfWmvOXXHHGOLmoVdsTjlczD1TSD6GrSuicdbbzGX7oRMADJ2yBoU4BbJxkmrsdnQnnDF+jT+FcFbHdnm6UldrjzNFQzrMjB4t5LxfNvLn9PL+9q9kW+e0F5Xs/tcn6c1s77FtjztoT/dR/wAK8km71iW0G2g1EFsdWoOAQCeXLLAe2qLpWD/lZPZXzMti6RNqLyvHPrWM/Ste6HpX2ovOZH+XEn1QKv8AJuZYHnaxj1ah9Brxy9Hezz/ROvyZZPoJIqy6UpPdMq8NIr9t0z3w8+KB/UHX6xqTtOm9/wClsVx4pMfoaP8AfSbowtD5sky/lK30rUdc9FQ/o7oj5cQP7LCtY9IUHxKuhNcC2WfTPZN98hnj/JVvoapyx6S9ly8roJ+MV0/aGKyS56MLpfMkhf2sv0g1EXW49+nO3LDxRkb5gc/NW8cTRltJFHTmuB9J2O1oJhmGeKQfgOrfsmvbXyLcWksLdtHibu1KyH2ZwfdW0dA99LJDciWWSQK8YXrHZ9IKtkLqJwOHdW2j2KGpUpShIpSlAKUpQCsc39/3htPxUf0z1sdY/wBIw07dsW8UjH68g+tWdXwP0ZMfEin9LX8/H4iP9qWqYKu3S6v+uofG3T5pJapNd/R34WHoTV8bND3R6M5rq2nkYxAsi+TMsquNYbJ1GMnSNI0+PaPDhVI2vYiCVohKkuk4Z486NQ5qCQNWPEcKlthb43FnB1NqwjZpuukfAJbCqqx8RgLwJPeSeY74fad6ZpXmKqjSNqZUBC6j5xUEnGTk4zzJroip5nfYzPLSlK1BJbusnlEayW63Cu6x9WWdSdRABVkPA5Pfkc/XWo9JM2zjaE2cVvPJbaLUnUxMEYyAQoPbAY6c5IBY88EVjqMQcgkHxHA1wB/D/wA/87qylTvJO4AoaUzWgNX6HP5tP+P/AO2lX6sn6ON6LW0hlSdyrNLqGEZuGhRnsjxFXBekHZ5/piPXHJ/lr47pHC1pYmcowbV+R6FKcVBXZZpEyCASCRgEYyPSMgjNZP1995eJRM/V9YbRbloho0lz8DgOLcNXIkc+6rsu/ezz/wASB60kH1a7Rvds9l0+VQ4xjByBjwwwqmGVagpXpN38iZ5Z21JyFCqgFixHNiACfThQAK/dRkW8Vo3m3UB/vE/jXtiu4282RG9TKfoNcEqdRPVP4Gt1zO6oreDbq2iCSSORk5FkAIU9wbjkZ7jgj5sy2k+FRu29jJdKscpbqwwdkU41leKhiOOkHjgYJwOPCpo5FNdZ4eJEr20Ijcze2O7RUYt1/aLqEcqvabHbC6AMY5kVaKit39hpaCRIiereTrFU/AyACue8dkY7+JqVq2JdJ1G6a7ohmt3tzMumQ9u2+TL9KVYfsfvvV3+Mi/Zaq10xt91th/y3PvZf4VaPsfl/1e7P/OQe6PP1q9/A/h4nBW8bNXpSldJmKUpUgUpSgFZB0w9jaWzZPSB+bMn+atfrJunyLC2U3xJJF94Rx/06rJXi0Fo7lW6ZI8T27eMTj818/XrPq03phTMdrL+E65+UqsP2TWZV09FSvhY+/wDMvXXfZdN2ejK8vYUnjeBIn1YLu+rskqeyqHvB76tVn0HP/S3o9UcR+lm/dVs6EpdWyox8WSZf/kJ/fWSdMG37uLa91HFdTxoOpwqSyKozBEThVIA4kn21edaak0ZGi2/QjaD75c3LerqlH7BNScPQ/swc0lb1zP8AVxWF7pb3Xi3tq0l3cMgni1q00jAqXAYEFsHgTV46fN454r6KGCeWMLAGbq5HTJd256SM4Cj31n1s+YNLh6MNlL/wgPynlP1q9MfR7sscrGA+tc/Sa+Xf9Kr7+23P6eX/ADVrPT3tW4gNj1M8sWqKQt1cjpqI6vidJGeffVc8uYNQXcfZo/4C2/RJ/Cu0bn7P7rK2/Qx/wr5R/wBKr7+23P6eX/NWx9LO80v2o2fJDK8bzGOQsjsrECE5BKkHGW+YVGZ8waYdz9n/ANitv0Mf8K6m3J2aedjbfoU/hXyr/pVff225/Ty/5q2m72jMN0xOJpOu0xnrNba+N0o8/Orlw58qZnzBe5Oj/Zjc7GD2IB9Fed+jPZR/4NB8lpB9DV812G898ZYwby5ILqCOvl72H4VXvp023cw7T0Q3E0a9TGdMcrquSW44UgZqc8uYNLn6JNlt/QuvyZZB9LVGXHQjs5vMkuE9TRt+0hNV/oC21NIb5rieWVY442HWSO+njKTjUeHL5qzfezf+9vpGZ5nSMk6Io2KoqnkCFxrPpbPs5VPWS5g149CwT7xtCdPDgPqFa6ZOjvbMf3jait6JDIv0h6yDauyr7Z3UvI0kJmTrIykhBxw56TwIyOHprZug3fa4vRNb3TdY8Sq6SHGoqSQQ2OeDjB9PGqt33SfuRZSa4lf29fba2aIzdNA6yNoUgK2TjPHSEPIVo1Vfp3Op9nRfGnY49sa/WNWl+deL0tThFQcYpXvsdmGk2ndmR9LsmbuJfiwj9Z3/AIVfugWDFjM3x7hj7o4x+6s06Tp9W0HHxEjT9XV9ate6GYNOyoj8d5W/+Rl+rXoYVWoxXkctV3my8UpStyopSlAKUpQCs96cbXXs0v8A1c0berWTH9etCqA3+sev2ddR95iZh607Y+daEGVb3nr9iW83eogY+sjqz87VmFaju0PKdhzQ82QSqPWuJV+ke6suU5q3RTtGcOUn8zWtrZ+Ru/QBc5sp0+JcEj1PHGfpDVk3Tb/tq7/uf8PDV++x7vcS3cPikcg/JLKf2lqg9Nv+2rv+5/w8Na1labMSoyW7IkUoPn6ivoKECrPv3f8Al+0i6HIeOHGOOAIFY+0cfdXVtWyP2nsp+4XFzGfyhEy/sN76/HRtaGS+XhkLDcufZBJj5yKyBVa2X7Ivns/8VJ/2qxutk+yL57P/ABUn/aoDIo7YmN5O5WRT+WHIP6h99WPeXbPXbP2bCWyYY7gH0apjpB9Sqtfrdiy6zZu1Dj72ts/qxKwPzE1Xtk23Wzwxf1kiJ+cwX99Add/bGORozzU6T6xz+etvvf8Ac0fJj/xiVk+/qadpXg8LiX9s1rF7/ucPkx/4xKAw6zkCyIx5Kyk+wg1bOlbeaDaF95Rb69HVInbUA5UtngCfGqlbRa3Vc41MFz4ZOM1YekHdP7WXXk3Xdd9zV9ejR52eGnU3hzzQF9+x5g6wbRTlrijX87rR++slv7KSGR4pVKOhKsp5gitf+xvkCtfs3IJCT6gZTUnvrtvdvaIzLc6JsYWZIJw/DkG+54ceg+wigILZm9OzNqpbwbXDwywL1aSq+mJwdIy5x2D2Rz4d+RnA1bc7cOysHaa015kTSSz6gVyGGOHo518374bozbPePWQ8Uy64ZVBAkXAPmtxUgMuQfEVov2Pe80vXPYu5aIxmSIMc6CpAKrnkCGzjllSe85AnOlNus2xsyH4vbx65M/8AaNWyqXtluv3m58LeED1ERt++fNW66nEaM55IpY/kgmvF6Xd6kIeX5s7sMrRbMG3tuesvbl/GVh+bhPq19Hbh2fVbOtI+8QoT62Go/Oxr5htoGnkVPhyuq+2QgZ/Wr65hjCqFHIAAeocK9eEcsUjjbu7n7pXArmpIFKUoSZFJvZt+c4itIoF8WAyPa7/VrzS7A2vcfznabIO9Yi+PcmgH21eKhNpb22UGRJcJqHwUy7e5c49teF2/EVPAvgjt6iEd2QDdHj8xtC4D9zZPP2Nn56neivb1xI91s+7frWg4LITlmXJRlJPnY4EE8e1xqp7b6T8qVtIiDy6yXHD0hAeJ9fuqH6KtrGPasTMxPXF4nJPMycQT6dYX3mvSwccTZyq7HPWyaZSe6NR1FzfWTckc4B79DtGfeNFZvtWy6meWH+rkZB6gTj5sVqW9kfke8EUvKO5UZPcS4MRHsZUb21VelXZ/V3vWAdmZA35Sdhh7gvvrowkurxbXtK/vRD1pryZ29DN8ItqxAn76kkXvAcfPHUN02f7au/7n/Dw1G7G2h5PcQzj+ikST2KwJ+bNfS20tyNnXUjXE1skkkgUlyWy2FCryOPNAHsrtxMbSTMTEmste6ofHGK8L+oMdH1xX46DrLVPeyfEs5B+f/wDya3mPdKzFs1mLdPJ2OoxdrSTkNnnnmAfZXVsvdvZ9kJBDFFCJV0ydojUBngdTfhHl41zg+Pq2X7Ivns/8VJ/2qvk+6e7yefHaL65f/wB67t4b7YNzo8rntJOrBVMzDsg4yOy3oHuoDJ+iCy66z2xEBktaqB6wJiPnAqs9F9l121bND3TLJ+izJ9St12Ntrd6z6zyaWCPrAFfQZDqAzgd/xj768mytp7tWsqzQNDHIudLKs5IyMHmCORoDD+kYf/6l5+Pk+mtUvf8Ac0fJj/xiVLXl1uxNI0snUtI5LMzLOCxPfyqTbeTYBtfIjNF5Nw+5Yl08G1jjjPnDPOgPmjZn36L8Yn7QrQvsg/8Aav8AcR/S9aJDb7rZBBtAQcjLuvEfKNTG1I9g3snWzSWk0mAuozDOByHBh40Bn/2OMYY36n4UcS+8yj99ZLtbZklvNJBKpWSNirA+jv8ASCOIPeCK+sN29lbMtSxshAhcANokB1ac45seWTXo2/upZXwHlNvHIRwD4wwHgHUg49FAfOvSBv1HtC2soI4mQ26YkLYwW0ovYx3dknj4j2zP2PmzXbaDT4PVxRMGbu1PgBfXgMfZWow9EGyVYHyZjjuaWUj2jVU1t0w7O2dO0EaRLHE5VUUKNRBA4DmSxHHmaJX0Bmm4shn2htK7PEGUop9BdiP1UT31L9It71VhNg8ZMRD8sjP6ua8nRXYdVYKx5yuz+wYRfmTPtqD6Yb/jBbg8gZWHryi/Xrxa332P8l+h3eCiQfRXs/r9qW47oy0zeqMcP1itXjfba11e7SbZtvO0EUS5kZCQWOlGbJUgnHWKNOQOZNefoE2eAbq7bkoEIPhykf5tFZ5NvFL5Y97G2l3kdx3ghicKR3jTgV7Eozknk3ONWurmgHo7ccY9oXCt45b6rg/PXZDs/blt94vxMB3Skn/qhj+tXRsnpPhYAXEbxt3snaT3ecPnq2bN3gtZ/vM8bH4ucN+a2DXiSr4yi++vkdihRlsQH293k/q4PdD/APZSrnpPgaVX7Tr8l8GOz0zAdubyXN0T10h0n+jXsoPye/25qI91aFuDsW2a6urO6hSR4yWQtnOFbScYPLtKfbV9Tc6wHK0i/Nz9Oa9Tt9LDvKoGKpSnq2fPzHxIrvsZGDo0eWZWV10gnih1A8PSK+hIdlWkZCrDArHkNCAnHgMZr2rEo5DGPDgPmqk+mG1bKSsPzZlm++27raoh0bOmjaIkhwHJOrHDBQAcVBznur8be2ftbaAjEtmqaCSDlVPEYOdTk44DhjurRtubcjhgmkEkZaKPXpLZ58F1BTnBbhmqjY74LcpYSmWRGafqpI4lAjeTCtpcs2dGGHEZ5mso4irNqailb15EuEY6XKzF0Y37cxAo/CkJ/ZQ1aot1NqlAj7VZUUABUMhwAMADGnuFfu06RDLdRRR2x6iScwLOzcGK4yVUD0jv768eyt+LmaSyDCNRNczQShV7k0aQNROPOOamVXFy8Vl9fsRakRkewredoVfatxKbh3SPCuQxi06h90Y4xqFd95uHsu3mhgnmnMk5IThGATkDidHDiQPbUdZbQeSXZskrAsl/PDwVV87qQBhAAOXhU30tWjPcWPVnthbl0xz1QrHIB+rUuU+sjDM9UyEllbsdey92dkveTWaxzl4F1OzSAJ8HIBU5+F3gcjVhj3G2XpLCNWVebGVyBgZ4kNgVnGx36qa6mulZvKLGW4kRSVLddN5ufg8wM91dey7QNHtCFXit0lhtpAokZok1OjKrSNkjOrBJyAT4VM6U2/G+AU1yNGOw9iLGJitt1RbSJDLlS2M6dRfBbAJx6Kid5LOwi8ia2trWSO4uUiZsawVYgEqQ2AedVu121GLEQta2oPlqIXOp7cMYipmKhipIUdxxxzzrp2Kf9VsFDAhdrAKR4ZTiPp9tRGjKLu5Pfj6BzT4Fx2LYbOEMkl4mzwBM0YaPIUcuw2vHbHHOK9psNhmMSlbQRsSqsW0hiuMgZIyRkZx41nlq0Qltzc48m8vvOs1Z0ZxHp1d3/jVxDexiyt4jHBiSW9IlmUssagR8EGR2mwuD3dnxo8O5O+Z/Vx1nkaRNu1scaMpAvWDVH91YawBnK9vtDHHIrn+T7ZjqGWM6SMhklcgjxBycis7tLVZYdkRyjWpS8JBzyGph7sD3VoXRrIftREeeEk+Zm4VjVjOnFNTe9vz/ANF4yUnaxTftJsh7SK70XSJLN1CgGNm1dridQxjsnvqR2d0fQtNPFDNeQmEga2VAj5zxjZMFhw+iqvY2lwLCwLTK1s96gWHQAytqcFteMkHtcPSPCpzae27kTXcUMzI020YrdWyT1akPnSDyyccvCumSnqoy+rmaceKJbaG7t1ZoJPtzLGuoKC5mIyeQ4OfDwrjbG7W25omhkvY54mKkqzEZ0kMOJizwIB591V/ad7cyWksU0xmZNppBG0nDPV6hyUZAJIJrQ9wtuTXUc4uAnWQ3Dwkx5CnTjln059fCs6lStShmumTGMJO1it2a7ctY0iSCGRI1CKBpJwowOOtSaqm8lhtCeZp57SVWIUYVGKgKMADGfXz76n9l7Xu7m9nVb/qZo7gpHauoCPEjYZQSOLBQeGM8M8M5F6TfCza5NoJgZgSNIDYyucqGxjIweGe6qOc6U8yim3va5aykrXM/sN9RabLksBbTRyusgMrcBmQ4LYYAjC8Bz5Cs+yDyI99bxuDvC97aLJMYxIS/YT4qtp1aSSeYqbuNlwP58MTeuNT9IrVdJSoztKOpCoZldM+bcUI8RX0DLufYNztIfYun9nFeZtwdnf2Yex5f89avpiEl3okdnlzMO8pk+O/57fxpW4/yfbP/ALMPz5v89c1n9pUPYJ6ifMz6y3hjbbEV1GjxpKVjcOACSy9WTwOMZ0H2VbelnaNxBbQyW7sreUIpC/CyrEKccxlRUl057K12Uc8Yw8EoJIHHS4K59jaDXk3pLXezoZYkMjF7aZVUZJIddXDwGW91Ur04wqU3w2EJNxkuJS7DbxuduQXKcI5EMKk9xFuGccfBpPnr97E2lcPeGE3UtxDc29wgeRdKM6I+oxLk9kFcZ4ZyeHCrTcbhKstq9sQqx3Ek8msnOJdGpFAHgoAzXOwOjmK2mjm8omfqi/VIcaEVwQVxx+MckYyTyqrr0MvusSqcyh7nWKdbY4XhdWt3E4PEMY+uwcNnvVPcK9Gy7rrdn7PVFcyW1/GJAEPZDF2zwHgoz661PZe7FrbiIRQj7lq6ssSzIX84gsSRmvJtfa80MzQxxDDRp1bhSdMsjyIvWKOadkEt3Z48+EdrU5dxfH68wqTS1M3is7mzksreaHTFDtD7lMSPugcg4C+GBnPpxVgs9wruO6jYSQ9RHe+VKO1r0sVJGccDhQAPHj6KlNq3XlBslmRGP3GQhuBWVy0epcOM6W4kaGHDjjhXtlhuJoYtTTPqWOdgoEbK0ckZaNSmkjUrNgE5ynOk607LZEqCPBZ9H5BQm4HYvjeqFQkYyp6vOoY83zvmqybV2ZFJNbzuzBrdn0AciZdKdrgT4cuVQd5s6YwcY2bEdwsavLoMbNI5jkbidR0aRniRj0muJiNMavcWyKjO6s0oD4cl1UoR2dJK95zp7uVYtTnaTl5aFlZaJEt9pbW4kN0yFmkiaBgxOCmogqV8cg8ai7XYWzoWmjisywwIpTnUmF0yYIkkycdklgD3ceFd9vvJaQsFN7bmPM7HDZOXl1IoxnkGbJ7+FRu0d4NmPL1jXQPEHsw5bs/BEgj1hT3jPiORxVYxqXtrbhuS8u+hNpbWARLXqECPiRY+qJQtpLedp0l8KeGc4FeWxnsDHFi20DKzqvUNiNnIUSE6cJk8M/gk8hmoRd6NlLLHKJ5S0enH3BjkpGYx2jHqAwc6QcZ44rrXerZYwBNdFQFXToOGRG1IjdnJAOePPBIJNaKjL+75kZl5EjtfZ/lKJHYdVDqMkxWa3GmXzVMihlPaUkcfwh3V22Gw7e0gtbO4jW4BaRzIygqjFly2DxAJkVeHoJ8RHPvps3SipLOpjQxqwjbOlmQsOGOJEYGe6vXc7/bMkYM7SnCumDE+CJNOoEY/BFMtWyjZ2+ZF43vfUkYk2fmFDFGjLrWNQp7AkeSLmowgkOoDOMngONeq0vbKGLyeMlIgCqgLLpIZgp0ORh+04GVJ51WbTeXZKNGyzy5RVTLxMxcI7ONTNGTnU7cQQTmuNl7esusUyXaqkQVYU7ZwoZWwcwqR5qjiSfTwyYlRbWub5k5vQmV2Js4xw2qvpW3kE6J1hDBvPy2vjybODxANV7evY9rHA00TTzLJd+UGW20SGF1VuI0jGnu4ngccal7m7spmYC/tyhd5VRwpHWSRtEdZLjWml27PA8fOxwqUtFia2eBbuF2cMA2sNjI4BsuXcdxLEkgnjUqUoWld+gcVLTQpG5m7T3NohMmllvxdOsnnlRgYYDiGOCQe+rruTsOS1S4EhQtJcSS9gkjD4wDkA54cuNd81jLNIruEVdUassUjHsKXckuAp87SAo7tXjXkmt7tSiozIuuc8F6zP3UdWGOrIXqwT39+eIFRUqOreN1rwEYqOpTr/Y17c3NuJLHqpoplZ7xHGl40PM4GC3AEd/oGa/e7V3Dbm8tbiJvKuvuZ1YofNELFZNWOA4MB+M9Jq43F7cJG7mQ5dbl0Vo1HVrGWKHgAScaBgnvJ7q6p9uaR1cgjnUI6SSqpCkrC0xGDqBUqqjzsdv2Vp1spK1tPJ8vrYrlV7mbbqqLaS2miGHGz7i4fHwiGmC59ir7hUtuxtye1ZJZriSdZrGW7kSRshWRnKhM+bkKB+UfAVoVlu3bjRI0KiQQdQcZC6W4sgQHSBknu4VD2XRxbRLOBJK3WwtApkYN1KPxwnDuPH3+JyliqU7qX1uQqUlaxGbF32uWWRbtI112Ul5CYs8FUMdLAk8cDPsqb6Pbhk2VDLMzMQkkjM5JOkM7DifwQBVaXcy8jhuZJmSWRbI2lukQJJTxIIB1Yz+ca928UxtdhRRHsu8UMRByCNQDOCO4hQw/9VFSNOdow4tbExclq+RUf5R7rwNKiv9Grv+of3Uru7LDkY9az6X3n2Z5TaT2/9ZE6j0MR2T7Dg1lHR3vVBDbC2upRDLE7jEmRwLFsZxgFSxGD4CtqNQW19zbG5cyT20bOeb4KsceJUgn21atRjVjlZEJuLuirT78bOUcbpD8kOx/UU1GXPSdYL5rSv6oyv7emrjD0d7MX/g4j8rU37RNS9lu/aRferaBPkxIPoFcq6PpLe5o68jLP5Smk4W2z55fDn9CK1cnaO3JWDw7MVDjSGfGcZzj7pIn0VsajHAcB6K5raOEox2RR1ZM+f95r/bNmYhcukCyZwYljKrxGrJUHB454cx7a8e+FhtC2jSWW9lmRzpJSSQKpIyMjOCCM+701te/W7a39o8Bxr8+Jj8GRQcH1HJB9BNZjuVdi6tptmXYIkjDJg+dpBxw/CjbHzVFW1LLNRVlv6Fod7RvUzWCdWkTyhpGj1L1hDEtoyNRXUDxAyfZWidIHRxb2tml3Ys7oMGQsQ2UfGmRdIGACePobPdWebW2c9vM8MnnIcegjmGHoIINa50M7xpcQPsy5w2Ebqw3w4jnVH+Tnh6D6K9WUIZVOGxi77MxnNTG72z4pyVlMiAZZpRo6qJccGkDDJyeGAQT3ZPCv1vnu69hdyW7ZKg6omPw4yTpPrGCD6Qa8NttWWOMxKUMZfrCrxQyDXp06vuqNg4GPf4mt8kWrxRB4lY4qxxbvIVRDI/XyWjXi409WFCu4jOeOorGe1nAJHA8TVcr3JtecRdUJDo0tH5qagjnUyB9OsITklQceirSjyB4hk8u/0+NWLa278cYugkjmS0MQl1hQr9YwQ9XjiulmHPORx4YqusvAenNe672xPIpSSQkHSW4KC+gYUuygNJpHAaicUcddAeeygMkscYz23VMhSxGogZ0ji2M5wOeKm96tgJahDG7OrPImco69ggBg8Y0gnOerPaXAzzFQNvMyMroxVlIZWBwQQcgg+Nei82pLKAJGBAYvpVI0XU3N9MaqCxwMseJwONQ4a+QPIWrVIujmzg2X5ZtAyrKIzIURlHneZFhlPaPAesmoLom3U8tuxJIuYIMO+eTPzSP0/GPoHpq0dIe0W2ntCPZsLHqIDrnYciw58fwQdI/Cc+Fc9dwXklqyUruyK3uduO1xbiczyQamPVhORVeGo8QeJzj0euovbV7c2Vw0EW0J5NGAx1uAGPwcFmBxwz68d1abvXtlLC1ygAfAjhTuyBw4fFUcT6vTWPbC2VLe3SQJxeV+0x7hzd29Qyf/AHXi4Wcq8pVJeHgjoqpQSS3L1uvLt66g6+3dJI9RT7r1YLEc8ZAyOOMkjjnwr0Sy7WTJudjxSHSULIi6ip5rqjdzg+FbBsfZsdtBHBEMJGgRfHgOZ9JOSfSa9ldToU3wMs8uZjY6TOrOLmxuIj3/APp1U1IWvSVs9+cjp8qNz86AitTdQRgjI8DxqJvt1bGbjLaQOfExpn3gZrCWBosuq80VeHe6wbldw+1tPzNg1Tt6bpNp39lZ2ziWMOWlK8V4lS3HkcIrcfFvTWhT9GWy2OfJQvyXdR7g1S2wd17SzybaBYyRgtxLEeBZsnHopSwUKcsyYlWclYlfJY/iClfuua7cxjYUpSoJFKUoBSlKECsj6WdgPbTpta1GGDKJwOWeChz+Cw7Deytcrpu7ZJEaORQyOpVlPIhhgg+w1DSasyTF97dnJtKzS9thmVFPZ7yBxeM/hKcke3xrMtm37wSxzwtpkjYOh9I8fEEZBHga0Xq32HfmGQk2c5yjeA7m+UmdLeIwfCovpI3XELeVwAdTIcuF5IzcmH4L5z6D6xVcFW6mfZ57Pwv9DWazrOi/bfso9vbMS4gAFzGCVXPmuAOshJ8DzB+SeVYSwwTkEEHBGOIwcEYPfw5VaOjze9tnXIc5MEmFmQeHc6j4y59oJHhVz6W9zlkX7aWWHR1DzBOIYEZE6458Mavf3GvTi+rllexgZptfZT20vVy8iodHHmvG4ysi+Ix3eIIrzxwHMiNwIVj+YNXDx7Iardu5fxX9uuzLtgjr/Mbg/AJHCB/wG7vYOYWod7R4JlE66JLaVIrhT/VscK/pXSSmfDq/GtFLg9wRLxkpFjmzOB68oP30kh+6OPgoSCfQnZz7TjHpYVMpYGPqQw/m73jN6TbaCM+tgo9tc7A3cluXS2Q6SyrPcyN5sUeMrqPcdOXx3l1HwTicyBFWezXkimnxpihA1NxxqchUjXxYkj1Lknlg9WzdnyXEqQQrqkkOlR6cZyT3AAEk+ANWLfDb8ToljYgizhPD41xJyMzY55+CPT6gNG3G2BFsezfaF92ZmXl8KNTjEKjvkY4z7B3ZrN1LRvx4IHdvHfx7C2ZHa2x1XMoIUgdouw7c5HfjgAPHSO6vLuVsIWFqzzECVh1k7sfNABOkn8EcT4kmondSzl2hdNtW8HM4t07gF5EeKrxA8TlvConpL3p6xjaQt2FP3Vh8Jh8AehTz8SMd1eDjKjrz7PD1k/0OmmlCOd+4re+G8BvJzJxEa5WNT3L3k+lsZPqx3VsXQ9uh5LB5TMuJ5wMA80j5qPQW5n8kd1ULok3N8rmFzMv+rwsCM/0kg4hfSq8z7B419AV1wioRUUYNtu7OaUpVgKUpQClKUApSlAKUpQClKUApSlAKUpQgg98N24r+2aCTgfOjfvjccmHo8R3gmso3W2k1vI+ydoqOGUTX5pB+Bk81YeafTjwrc6pvSPuSu0IdSYW5jGY3+NxyY2PgccD3Hj4g5VaSqRs/+FoScXcxHfTddrKXhkwuT1bc8d+hj8YfOBnxxZuijfzyZvI7pv8AVnJ0M3KJjzU/8s/MT4E17N2tsrdI+zdpIRMMp2+DPp9PdIuMgjnzHpou9e7cllLoftRt97kxwYeB7gw7x7RW+ExPWfcVvEuPPz9S1SC8Udi0dKW4PkbG5tlzaueKjJ6lj3cOSHuPcSB4V37vbQj2oiw3H89jjaNXOB5XAR2oSeA61eDKfFAfjV7ejLpATT9r9oENEw0RSScRg8OqkzzU9zH1HuqJ6RNwpdnSeVWpY2+oMrKTrt2ByMnvXPJ+7kfE9m/clvwZkW263MldQTHqL4U9wfV1DOD3qrvbgE9yyMe4iqTvlt1IY3sLRwwLFr24HDyiXPFQe6JTkY5cMcgc+zbXS1cz2Xk4Tq5SumWdW4suDnSukaC3DJzw447jUr0adHiqov8AaACRoNcUUnAYAz1sueQ4ZCn1nwqEsuswdvRduOsKfbK/wioOsiV+AQYz10mfR5oPLgeeMeS+upNvXme0mz4GwBxBc8f1mB/JX0k127xbZm25ceTWxMdhEwMkmPvhHEEjv5dlfyj3Y796N4YdmwLa2oHW6eyvPqwf6R/FjzweJPGvOxmKkn1cPG/8UbU6a8Utjr3+3rW2TyW2IEpUBivKFMch+ERyHcDnwqh7mbsSbQuBCmVQYaV8cEXPH0ajyA7/AFA15NjbKnvrgRRAvLISSzHkO93PcBnnX0nuju1DYW4hiGTzkcjtSN8Y+juA7hVaFBUY248XzZWc3NkhsnZ0dvEkMKhY0GFH0k+JJ4k95NeyuK5rYoKUpQkUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoQUTpI3CW9Xr4MJdoBpbl1gXiFY9xHwW7vopuwNupeK2z9pJicdjtjBcr6fgyjn6eYznFbbVJ6QtwI79etjIjulHZfkHxxCvjj6m5j1cKyrUVUXJrZ8i8JuLMR3u3Vlsnw3bhY4STHA8+ywHJvmPd31c+jnpJEaiz2gdcBGhJX7WkHholznUndq7hz4cQ2PvMVLbP2vHhsaC0nENnkJD6e5xwPo51A747hSW2ZbfVJBzI5vGPTjzl9I4jv8AGtaGMv8Ac4jSXB8H+5aVNNZo7GmQ9HuzLOZ9oSMOoUCREcgxRHnqHxxy0jjjPDPDFV21tq527MYYNUNhG3bY85Md7DvPDgndzbuFV3c7Y01/GFmuHFlbt5mvvwGIUHgox8I8geGMmpLeXfaOGPyXZwCoo0mRRwHiI+8nnlj7M86riK8oy6unrLnwX7iEElmlsSe8O8cGzYhaWar1oHHvCZ5s5+E58Pf4VnOy9nXF7cCOINLNIckk+93Y8gO8+7PAV27t7vXF/P1UC6mJ1O7eagJOXc+nj6Sa+itzd0YNnxaIu07cZJSBqc/uUdy/Sazo0FTT4t7srObl6HXuPufDs6HQnblbBllxgufAeCDuHpyeJNWWuK5rYoKUpQkUpSgFKUoQKUpQkUpSgFKUoBSlKAUpSgFKUoBSlKAVxXNKEFd3x3Qt9oR6ZhpdQdEq+cn8V8Qayvyu+2I4hu0M1qTiN15Dv7DHkfwG9hxz3aum7tUlRo5EV0YYZWAII9INZ1KcaiyyRaMnF3R85b9bVhcqLNwsEwMsqINIMmcZde44A4cu/jX73H6Pri/IkOYrbvkI4sPCMHzvXy+itYsOivZ8VwZ9DOOaRO2Y0Pjjm3qYkCrsqgDA4AcAB3VMIKEbESlmdyP2BsOCzhENugVBz7yx+Mx7yakqUq5ApSlCRSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpSgFKUoBSlKAUpShApSlCRXFc0oBSlKAUFKUApSlAKUpQClKUAriuaUApSlAKUpQClKUApSlAKUpQClKUIFKUoD//2Q==",
+        "logoRight": "data:image/png;base64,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",
+        "schoolName": "MANTIQUIL MASALIGAN HIGH SCHOOL",
+        "schoolID": "312939"
+    },
+    "settings": {
+        "weights": {
+            "ww": 0.25,
+            "pt": 0.5,
+            "qa": 0.25
+        }
+    },
+    "students": [
+        {
+            "id": "1772586306541",
+            "name": "Endam, Carl",
+            "age": "18",
+            "lrn": "534534543",
+            "gender": "Male",
+            "gradeLevel": "12",
+            "section": "Endam",
+            "subjects": [
+                {
+                    "title": "General",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "10",
+                                "20",
+                                "45",
+                                "9"
+                            ],
+                            "pt": [
+                                "18",
+                                "20",
+                                "30",
+                                "20",
+                                "9"
+                            ],
+                            "qa": [
+                                "90"
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "45",
+                                    "10"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "30",
+                                    "20",
+                                    "10"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "10",
+                                "9",
+                                "10",
+                                "10",
+                                "9"
+                            ],
+                            "pt": [
+                                "10",
+                                "10",
+                                "9",
+                                "9"
+                            ],
+                            "qa": [
+                                "96"
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "10"
+                                ],
+                                "pt": [
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "10"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "10",
+                                "10",
+                                "10",
+                                "10",
+                                "10"
+                            ],
+                            "pt": [
+                                "19",
+                                "15",
+                                "14",
+                                "10",
+                                "9"
+                            ],
+                            "qa": [
+                                "99"
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "15",
+                                    "10",
+                                    "10"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "10",
+                                "20",
+                                "15",
+                                "18",
+                                "19"
+                            ],
+                            "pt": [
+                                "20",
+                                "18",
+                                "20",
+                                "20",
+                                "20"
+                            ],
+                            "qa": [
+                                "89"
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "10",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "Mathematics",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "20",
+                                "20",
+                                "19",
+                                "18",
+                                "18"
+                            ],
+                            "pt": [
+                                "20",
+                                "15",
+                                "15",
+                                "20",
+                                "10"
+                            ],
+                            "qa": [
+                                "90"
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "Filipino",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "20",
+                                "15",
+                                "10",
+                                "9",
+                                "4"
+                            ],
+                            "pt": [
+                                "18",
+                                "15",
+                                "1",
+                                "20",
+                                "20"
+                            ],
+                            "qa": [
+                                "80"
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "P.E",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "20",
+                                "20",
+                                "2",
+                                "5",
+                                "0"
+                            ],
+                            "pt": [
+                                "20",
+                                "15",
+                                "20",
+                                "15",
+                                "16"
+                            ],
+                            "qa": [
+                                "86"
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "SCIENCE",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "20",
+                                "20",
+                                "20",
+                                "20",
+                                "1"
+                            ],
+                            "pt": [
+                                "20",
+                                "18",
+                                "8",
+                                "7",
+                                "6"
+                            ],
+                            "qa": [
+                                "87"
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "Democratic Study",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "Religion Education",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                }
+            ],
+            "attendance": {
+                "days": [
+                    "20\n",
+                    "13\n",
+                    "14",
+                    "50\n",
+                    "15",
+                    "10",
+                    "15",
+                    "15",
+                    "55",
+                    "45"
+                ],
+                "present": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "absent": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        },
+        {
+            "id": "1772588637375",
+            "name": "Test, Test",
+            "lrn": "3453454",
+            "gender": "Male",
+            "gradeLevel": "12",
+            "section": "Endam",
+            "subjects": [
+                {
+                    "title": "General",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "10",
+                                "9",
+                                "10",
+                                "9"
+                            ],
+                            "pt": [
+                                "19",
+                                "20",
+                                "30",
+                                "12",
+                                "9"
+                            ],
+                            "qa": [
+                                "99"
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "45",
+                                    "10"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "30",
+                                    "20",
+                                    "10"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "-1",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "10"
+                                ],
+                                "pt": [
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "10"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "10",
+                                "10",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "10",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "15",
+                                    "10",
+                                    "10"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "10",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "Mathematics",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "Filipino",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "P.E",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "SCIENCE",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "Democratic Study",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "title": "Religion Education",
+                    "quarters": {
+                        "q1": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q2": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q3": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        },
+                        "q4": {
+                            "ww": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "pt": [
+                                "",
+                                "",
+                                "",
+                                "",
+                                ""
+                            ],
+                            "qa": [
+                                ""
+                            ],
+                            "hps": {
+                                "ww": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "pt": [
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20",
+                                    "20"
+                                ],
+                                "qa": [
+                                    "100"
+                                ]
+                            },
+                            "dates": {
+                                "ww": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "pt": [
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    ""
+                                ],
+                                "qa": [
+                                    ""
+                                ]
+                            }
+                        }
+                    }
+                }
+            ],
+            "attendance": {
+                "days": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "present": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ],
+                "absent": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                ]
+            }
+        }
+    ]
+}

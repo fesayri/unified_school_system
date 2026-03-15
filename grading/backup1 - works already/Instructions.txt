@@ -1,0 +1,9 @@
+Install Node.js on your computer.
+
+Open your terminal and run npm install express.
+npm install express
+Run the server with node app.js.
+
+Open http://localhost:3000/dashboard.html.
+
+Use the "New Setup" button to paste your 20 students and 10 subjects. This creates your grades.json file.

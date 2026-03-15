@@ -1,0 +1,4 @@
+Additional enhancements.
+1. Card should have 2 columns, name of schools should be in the first column and center align
+2. Include Age as an attribute
+3. dEFAULT GRADE S/B 0
